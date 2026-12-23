@@ -91,15 +91,7 @@ jobs:
             cp "$WASM_FILE" "${{ github.workspace }}/out.wasm"
           else
             # python-wasi from VMware Labs Wasm Language Runtimes
-            PY_URL="$(curl -fsSL "https://api.github.com/repos/vmware-labs/webassembly-language-runtimes/releases?per_page=30" \
-              | python3 -c '
-import json, sys
-for rel in json.load(sys.stdin):
-    for a in rel.get("assets", []):
-        if a["name"].startswith("python-3.12") and a["name"].endswith(".wasm"):
-            print(a["browser_download_url"]); sys.exit(0)
-sys.exit(1)
-')"
+            PY_URL="$(curl -fsSL "https://api.github.com/repos/vmware-labs/webassembly-language-runtimes/releases?per_page=30" | python3 -c 'import json,sys; print(next(a["browser_download_url"] for r in json.load(sys.stdin) for a in r.get("assets",[]) if a["name"].startswith("python-3.12") and a["name"].endswith(".wasm")))')"
             curl -fsSL "$PY_URL" -o "${{ github.workspace }}/out.wasm"
           fi
           ls -lh "${{ github.workspace }}/out.wasm"
