@@ -16,9 +16,9 @@ import sys
 
 VALID_ABIS = {"wasip1", "wasip1-byson", "web-wasm", "sysroot"}
 VALID_CATEGORIES = {"ai", "build", "cli", "compression", "data", "database", "dev", "docs", "gui", "media", "runtime", "security", "server"}
-VALID_TOOLCHAINS = {"go-wasip1", "go-wasip1-byson", "rust-wasip1-simd128", "rust-wasm32-webgl2", "emscripten-webgl2", "wasi-sdk-25-simd128", "upstream-wasi", "upstream-wasm"}
+VALID_TOOLCHAINS = {"go-wasip1", "go-wasip1-byson", "rust-wasip1-simd128", "rust-wasip1-threads-simd128", "rust-wasm32-webgl2", "emscripten-webgl2", "wasi-sdk-25-simd128", "upstream-wasi", "upstream-wasm"}
 VALID_CAPS = {"stdio", "fs", "simd128", "threads", "sockets", "sjlj", "webgpu", "webgl2", "browser-js-glue"}
-VALID_SOURCE_KINDS = {"go", "rust", "c-recipe", "emscripten-gui", "rust-web-gui", "official-wasi", "npm-wasm"}
+VALID_SOURCE_KINDS = {"go", "rust", "rust-threads", "c-recipe", "emscripten-gui", "rust-web-gui", "official-wasi", "npm-wasm"}
 NAME_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,47}$")
 
 

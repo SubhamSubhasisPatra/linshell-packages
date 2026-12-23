@@ -122,6 +122,17 @@ jobs:
                 --root /tmp/cargo-out
               cp "$(find /tmp/cargo-out/bin -maxdepth 1 -type f | head -n 1)" "${{ github.workspace }}/out.wasm"
               ;;
+            rust-threads)
+              rustup target add wasm32-wasip1-threads
+              RUSTFLAGS="-C target-feature=+atomics,+bulk-memory,+mutable-globals,+simd128 -C opt-level=3 -C strip=symbols" \
+                cargo install "${{ matrix.source.crate }}" \
+                  --version "${{ matrix.version }}" \
+                  --target wasm32-wasip1-threads \
+                  --locked \
+                  ${{ matrix.source.extra_flags }} \
+                  --root /tmp/cargo-out
+              cp "$(find /tmp/cargo-out/bin -maxdepth 1 -type f | head -n 1)" "${{ github.workspace }}/out.wasm"
+              ;;
             c-recipe)
               curl -fsSL "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-25/wasi-sdk-25.0-x86_64-linux.tar.gz" -o /tmp/wasi-sdk.tar.gz
               mkdir -p /tmp/wasi-sdk
@@ -136,7 +147,7 @@ jobs:
               rustup target add wasm32-unknown-unknown
               git clone --depth 1 --branch "${{ matrix.source.ref }}" "${{ matrix.source.repo }}" /tmp/src
               cd /tmp/src
-              cargo build --release --target wasm32-unknown-unknown --package "${{ matrix.source.pkg }}"
+              cargo build --release --target wasm32-unknown-unknown --package "${{ matrix.source.pkg }}" --lib
               WASM_BUILT="$(find target/wasm32-unknown-unknown/release -maxdepth 1 -name '*.wasm' | head -n 1)"
               cp "$WASM_BUILT" "${{ github.workspace }}/out.wasm"
               ;;

@@ -60,6 +60,7 @@ int main(int argc, char **argv) {
 EOF
     SRCS=$(ls *.c | grep -vE '^(doomgeneric_win|doomgeneric_xlib|doomgeneric_allegro|doomgeneric_soso|doomgeneric_sosox|doomgeneric_linuxvt|doomgeneric_emscripten|i_allegromusic|i_allegrosound|i_sdlsound|i_sdlmusic)\.c$')
     emcc "${COMMON_EMFLAGS[@]}" \
+      -sUSE_SDL_MIXER=2 \
       -sEXPORT_NAME=createDoom \
       -DFEATURE_SOUND=0 \
       -Wno-implicit-function-declaration -Wno-deprecated-declarations \
