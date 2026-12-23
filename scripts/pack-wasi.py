@@ -134,6 +134,20 @@ def cmd_merge(args):
         sys.exit(f"ERROR: No *.meta.json files found under {args.in_dir}")
 
     packages_by_name = {}
+    if args.prev_catalog and os.path.isfile(args.prev_catalog):
+        with open(args.prev_catalog) as f:
+            prev = json.load(f)
+        for p in prev.get("packages", []):
+            packages_by_name[p["name"]] = p
+
+    sums_by_file = {}
+    if args.prev_sums and os.path.isfile(args.prev_sums):
+        with open(args.prev_sums) as f:
+            for line in f:
+                parts = line.strip().split(None, 1)
+                if len(parts) == 2:
+                    sums_by_file[parts[1].strip()] = parts[0].strip()
+
     for mf in meta_files:
         with open(mf) as f:
             entry = json.load(f)
@@ -178,18 +192,19 @@ def cmd_merge(args):
         json.dump({"format": 1, "tag": args.tag, "count": len(sorted_pkgs), "packages": sorted_pkgs}, f, indent=2, sort_keys=True)
         f.write("\n")
 
-    # SHA256SUMS covering every release asset
-    sum_lines = []
+    # Update SHA256SUMS for every newly written/updated file in out_dir
     for fn in sorted(os.listdir(args.out_dir)):
         if fn in ("SHA256SUMS", "SHA256SUMS.ed25519"):
             continue
         fp = os.path.join(args.out_dir, fn)
         if os.path.isfile(fp):
-            sum_lines.append(f"{sha256_file(fp)}  {fn}\n")
-    with open(os.path.join(args.out_dir, "SHA256SUMS"), "w") as f:
-        f.writelines(sum_lines)
+            sums_by_file[fn] = sha256_file(fp)
 
-    print(f"MERGED {len(sorted_pkgs)} packages into {args.out_dir} (tag={args.tag})")
+    with open(os.path.join(args.out_dir, "SHA256SUMS"), "w") as f:
+        for fn in sorted(sums_by_file):
+            f.write(f"{sums_by_file[fn]}  {fn}\n")
+
+    print(f"MERGED {len(sorted_pkgs)} total packages ({len(meta_files)} new/updated) into {args.out_dir} (tag={args.tag})")
 
 
 def main():
@@ -213,6 +228,8 @@ def main():
     p_merge.add_argument("--in-dir", required=True)
     p_merge.add_argument("--out-dir", required=True)
     p_merge.add_argument("--tag", default="aot-v1")
+    p_merge.add_argument("--prev-catalog", default="")
+    p_merge.add_argument("--prev-sums", default="")
     p_merge.set_defaults(func=cmd_merge)
 
     args = ap.parse_args()
