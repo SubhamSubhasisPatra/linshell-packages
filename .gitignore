@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+dist/
+artifacts/
+release-out/
+*.wasm
