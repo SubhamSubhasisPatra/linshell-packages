@@ -1,0 +1,160 @@
+name: Build AOT WASI Packs — Wave 4 Prebuilt Wasm Giants (8 Parallel Workers)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "GitHub Release tag to merge & publish into"
+        required: true
+        default: "aot-v1"
+        type: string
+  push:
+    tags:
+      - "aot-wave4*"
+
+permissions:
+  contents: write
+
+jobs:
+  # Repackage official upstream Wasm / WASI giants (0 compile time!)
+  fetch-prebuilt-giants:
+    name: "Prebuilt Wasm: ${{ matrix.name }}"
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: duckdb-wasm
+            version: "1.29.0"
+            npm: "@duckdb/duckdb-wasm@1.29.0"
+            pattern: "duckdb-eh.wasm"
+            summary: "DuckDB official analytical SQL database engine (Wasm EH)"
+            category: "database"
+          - name: pglite-wasm
+            version: "0.2.17"
+            npm: "@electric-sql/pglite@0.2.17"
+            pattern: "postgres.wasm"
+            summary: "PostgreSQL 17 single-user database engine (PGlite Wasm)"
+            category: "database"
+          - name: ffmpeg-wasm
+            version: "0.12.9"
+            npm: "@ffmpeg/core@0.12.9"
+            pattern: "ffmpeg-core.wasm"
+            summary: "FFmpeg official audio/video transcoder core (Wasm)"
+            category: "media"
+          - name: magick-wasm
+            version: "0.0.34"
+            npm: "@imagemagick/magick-wasm@0.0.34"
+            pattern: "magick.wasm"
+            summary: "ImageMagick official image processing engine (Wasm)"
+            category: "media"
+          - name: graphviz-wasm
+            version: "1.14.0"
+            npm: "@hpcc-js/wasm-graphviz@1.14.0"
+            pattern: "graphvizlib.wasm"
+            summary: "Graphviz DOT graph layout engine (Wasm)"
+            category: "docs"
+          - name: biome-wasm
+            version: "1.9.4"
+            npm: "@biomejs/wasm-web@1.9.4"
+            pattern: "biome_wasm_bg.wasm"
+            summary: "Biome ultra-fast JS/TS/JSON/CSS formatter & linter (Wasm)"
+            category: "dev"
+          - name: swc-wasm
+            version: "1.11.5"
+            npm: "@swc/wasm-web@1.11.5"
+            pattern: "wasm_bg.wasm"
+            summary: "SWC Rust-based JavaScript/TypeScript compiler (Wasm)"
+            category: "build"
+          - name: python-wasi
+            version: "3.12.0"
+            npm: ""
+            pattern: "python-3.12.0.wasm"
+            summary: "Official VMware Labs CPython 3.12 standalone WASI runtime"
+            category: "runtime"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch ${{ matrix.name }} official upstream Wasm
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/pkg
+          if [[ -n "${{ matrix.npm }}" ]]; then
+            cd /tmp/pkg
+            npm pack "${{ matrix.npm }}" --silent
+            tar xzf *.tgz
+            WASM_FILE="$(find package -type f -name "${{ matrix.pattern }}" | head -n 1)"
+            if [[ -z "$WASM_FILE" ]]; then
+              WASM_FILE="$(find package -type f -name '*.wasm' | head -n 1)"
+            fi
+            cp "$WASM_FILE" "${{ github.workspace }}/out.wasm"
+          else
+            # python-wasi from VMware Labs Wasm Language Runtimes
+            PY_URL="$(curl -fsSL "https://api.github.com/repos/vmware-labs/webassembly-language-runtimes/releases?per_page=30" \
+              | python3 -c '
+import json, sys
+for rel in json.load(sys.stdin):
+    for a in rel.get("assets", []):
+        if a["name"].startswith("python-3.12") and a["name"].endswith(".wasm"):
+            print(a["browser_download_url"]); sys.exit(0)
+sys.exit(1)
+')"
+            curl -fsSL "$PY_URL" -o "${{ github.workspace }}/out.wasm"
+          fi
+          ls -lh "${{ github.workspace }}/out.wasm"
+
+      - name: Package ${{ matrix.name }}
+        run: |
+          python3 scripts/pack-wasi.py pack \
+            --name "${{ matrix.name }}" \
+            --version "${{ matrix.version }}" \
+            --summary "${{ matrix.summary }}" \
+            --wasm out.wasm \
+            --js runtime/ls-wasi.js \
+            --category "${{ matrix.category }}" \
+            --toolchain "upstream-wasm" \
+            --out-dir "dist/${{ matrix.name }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pack-w4-${{ matrix.name }}
+          path: dist/${{ matrix.name }}/*
+          if-no-files-found: error
+
+  publish-release:
+    name: "Merge Wave 4 & Publish to aot-v1"
+    runs-on: ubuntu-latest
+    needs: [fetch-prebuilt-giants]
+    if: always()
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pack-w4-*
+          path: artifacts
+
+      - name: Fetch existing aot-v1 catalog.json & SHA256SUMS
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag || 'aot-v1' }}
+        run: |
+          mkdir -p prev
+          gh release download "${RELEASE_TAG}" -p catalog.json -p SHA256SUMS -D prev || true
+          echo "RELEASE_TAG=${RELEASE_TAG}" >> "$GITHUB_ENV"
+
+      - name: Merge Wave 4 with existing catalog
+        run: |
+          python3 scripts/pack-wasi.py merge \
+            --in-dir artifacts \
+            --out-dir release-out \
+            --tag "${RELEASE_TAG}" \
+            --prev-catalog prev/catalog.json \
+            --prev-sums prev/SHA256SUMS
+
+      - name: Upload to GitHub Release (${{ env.RELEASE_TAG }})
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "${RELEASE_TAG}" release-out/* --clobber
