@@ -335,28 +335,6 @@
       }
     },
     {
-      "name": "doom-wasm",
-      "version": "1.0.0",
-      "abi": "web-wasm",
-      "cli_runnable": false,
-      "category": "gui",
-      "toolchain": "emscripten-webgl2",
-      "license": "GPL-2.0",
-      "capabilities": [
-        "browser-js-glue",
-        "simd128",
-        "webgl2"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [],
-      "summary": "Classic DOOM C engine compiled with SDL2 + SDL2_mixer + WebGL2 (AOT Emscripten WebAssembly)",
-      "source": {
-        "kind": "emscripten-gui",
-        "recipe": "doom-wasm"
-      }
-    },
-    {
       "name": "duckdb-wasm",
       "version": "1.29.0",
       "abi": "web-wasm",
@@ -451,32 +429,6 @@
         "repo": "https://github.com/evanw/esbuild.git",
         "ref": "v0.25.0",
         "pkg": "./cmd/esbuild"
-      }
-    },
-    {
-      "name": "fd",
-      "version": "10.2.0",
-      "abi": "wasip1-byson",
-      "cli_runnable": true,
-      "category": "cli",
-      "toolchain": "rust-wasip1-threads-simd128",
-      "license": "MIT OR Apache-2.0",
-      "capabilities": [
-        "fs",
-        "simd128",
-        "stdio",
-        "threads"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [
-        "fd"
-      ],
-      "summary": "Simple, fast, user-friendly alternative to find (multi-threaded AOT WASI + SIMD)",
-      "source": {
-        "kind": "rust-threads",
-        "crate": "fd-find",
-        "extra_flags": "--no-default-features"
       }
     },
     {
@@ -798,32 +750,6 @@
         "repo": "https://github.com/johnkerl/miller.git",
         "ref": "v6.13.0",
         "pkg": "./cmd/mlr"
-      }
-    },
-    {
-      "name": "oxipng",
-      "version": "10.2.1",
-      "abi": "wasip1-byson",
-      "cli_runnable": true,
-      "category": "media",
-      "toolchain": "rust-wasip1-threads-simd128",
-      "license": "MIT",
-      "capabilities": [
-        "fs",
-        "simd128",
-        "stdio",
-        "threads"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [
-        "oxipng"
-      ],
-      "summary": "Lossless PNG compression optimizer (multi-threaded AOT WASI + SIMD)",
-      "source": {
-        "kind": "rust-threads",
-        "crate": "oxipng",
-        "extra_flags": "--no-default-features"
       }
     },
     {
