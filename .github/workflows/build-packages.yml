@@ -93,12 +93,18 @@ jobs:
         with:
           go-version: "1.24"
 
+      - uses: mymindstorm/setup-emsdk@v14
+        if: matrix.source.kind == 'emscripten-gui'
+        with:
+          version: "4.0.4"
+
       - name: Build ${{ matrix.name }} (${{ matrix.source.kind }})
         env:
           RUSTFLAGS: "-C target-feature=+simd128 -C opt-level=3 -C strip=symbols"
         run: |
           set -euo pipefail
           KIND="${{ matrix.source.kind }}"
+          JS_OUT="runtime/ls-wasi.js"
           case "$KIND" in
             go)
               git clone --depth 1 --branch "${{ matrix.source.ref }}" "${{ matrix.source.repo }}" /tmp/src
@@ -122,6 +128,18 @@ jobs:
               tar xzf /tmp/wasi-sdk.tar.gz -C /tmp/wasi-sdk --strip-components=1
               bash scripts/build-c-wasi.sh "${{ matrix.source.recipe }}" /tmp/wasi-sdk "${{ github.workspace }}/out.wasm"
               ;;
+            emscripten-gui)
+              bash scripts/build-gui-wasm.sh "${{ matrix.source.recipe }}" "${{ github.workspace }}/out.wasm" "${{ github.workspace }}/out.js"
+              JS_OUT="${{ github.workspace }}/out.js"
+              ;;
+            rust-web-gui)
+              rustup target add wasm32-unknown-unknown
+              git clone --depth 1 --branch "${{ matrix.source.ref }}" "${{ matrix.source.repo }}" /tmp/src
+              cd /tmp/src
+              cargo build --release --target wasm32-unknown-unknown --package "${{ matrix.source.pkg }}"
+              WASM_BUILT="$(find target/wasm32-unknown-unknown/release -maxdepth 1 -name '*.wasm' | head -n 1)"
+              cp "$WASM_BUILT" "${{ github.workspace }}/out.wasm"
+              ;;
             official-wasi)
               bash scripts/fetch-official-wasm.sh "${{ matrix.source.tool }}" "${{ github.workspace }}/out.wasm"
               ;;
@@ -137,6 +155,7 @@ jobs:
               echo "Unsupported source.kind: $KIND" >&2; exit 1
               ;;
           esac
+          echo "JS_OUT=${JS_OUT}" >> "$GITHUB_ENV"
           ls -lh "${{ github.workspace }}/out.wasm"
 
       - name: Package ${{ matrix.name }}
@@ -146,7 +165,7 @@ jobs:
             --version "${{ matrix.version }}" \
             --summary "${{ matrix.summary }}" \
             --wasm out.wasm \
-            --js runtime/ls-wasi.js \
+            --js "${JS_OUT}" \
             --abi "${{ matrix.abi }}" \
             --license "${{ matrix.license }}" \
             --category "${{ matrix.category }}" \

@@ -335,6 +335,28 @@
       }
     },
     {
+      "name": "doom-wasm",
+      "version": "1.0.0",
+      "abi": "web-wasm",
+      "cli_runnable": false,
+      "category": "gui",
+      "toolchain": "emscripten-webgl2",
+      "license": "GPL-2.0",
+      "capabilities": [
+        "browser-js-glue",
+        "simd128",
+        "webgl2"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [],
+      "summary": "Classic DOOM C engine compiled with SDL2 + WebGL2 (AOT Emscripten WebAssembly)",
+      "source": {
+        "kind": "emscripten-gui",
+        "recipe": "doom-wasm"
+      }
+    },
+    {
       "name": "duckdb-wasm",
       "version": "1.29.0",
       "abi": "web-wasm",
@@ -355,6 +377,30 @@
         "kind": "npm-wasm",
         "npm": "@duckdb/duckdb-wasm@1.29.0",
         "pattern": "duckdb-eh.wasm"
+      }
+    },
+    {
+      "name": "egui-demo-wasm",
+      "version": "0.31.1",
+      "abi": "web-wasm",
+      "cli_runnable": false,
+      "category": "gui",
+      "toolchain": "rust-wasm32-webgl2",
+      "license": "MIT OR Apache-2.0",
+      "capabilities": [
+        "browser-js-glue",
+        "simd128",
+        "webgl2"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [],
+      "summary": "Official Rust egui (eframe) WebGL2 desktop GUI showcase (AOT Rust WebAssembly)",
+      "source": {
+        "kind": "rust-web-gui",
+        "repo": "https://github.com/emilk/egui.git",
+        "ref": "0.31.1",
+        "pkg": "egui_demo_app"
       }
     },
     {
@@ -481,6 +527,27 @@
       }
     },
     {
+      "name": "graphviz-wasm",
+      "version": "1.14.1",
+      "abi": "web-wasm",
+      "cli_runnable": false,
+      "category": "gui",
+      "toolchain": "upstream-wasm",
+      "license": "EPL-1.0",
+      "capabilities": [
+        "browser-js-glue"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [],
+      "summary": "Graphviz DOT diagram & graph layout engine (official WebAssembly)",
+      "source": {
+        "kind": "npm-wasm",
+        "npm": "@hpcc-js/wasm-graphviz",
+        "pattern": "*.wasm"
+      }
+    },
+    {
       "name": "grex",
       "version": "1.4.5",
       "abi": "wasip1",
@@ -578,6 +645,28 @@
         "kind": "rust",
         "crate": "htmlq",
         "extra_flags": ""
+      }
+    },
+    {
+      "name": "imgui-demo-wasm",
+      "version": "1.91.8",
+      "abi": "web-wasm",
+      "cli_runnable": false,
+      "category": "gui",
+      "toolchain": "emscripten-webgl2",
+      "license": "MIT",
+      "capabilities": [
+        "browser-js-glue",
+        "simd128",
+        "webgl2"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [],
+      "summary": "Dear ImGui C++ SDL2 + WebGL2 native GUI toolkit showcase (AOT Emscripten WebAssembly)",
+      "source": {
+        "kind": "emscripten-gui",
+        "recipe": "imgui-demo-wasm"
       }
     },
     {
@@ -1000,6 +1089,28 @@
       }
     },
     {
+      "name": "sdl2-paint-wasm",
+      "version": "1.0.0",
+      "abi": "web-wasm",
+      "cli_runnable": false,
+      "category": "gui",
+      "toolchain": "emscripten-webgl2",
+      "license": "MIT",
+      "capabilities": [
+        "browser-js-glue",
+        "simd128",
+        "webgl2"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [],
+      "summary": "Native C + SDL2 120 FPS pixel canvas paint GUI app (AOT Emscripten WebAssembly)",
+      "source": {
+        "kind": "emscripten-gui",
+        "recipe": "sdl2-paint-wasm"
+      }
+    },
+    {
       "name": "shfmt",
       "version": "3.10.0",
       "abi": "wasip1",
@@ -1121,6 +1232,27 @@
         "kind": "rust",
         "crate": "typos-cli",
         "extra_flags": ""
+      }
+    },
+    {
+      "name": "typst-wasm",
+      "version": "0.5.5",
+      "abi": "web-wasm",
+      "cli_runnable": false,
+      "category": "docs",
+      "toolchain": "upstream-wasm",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "browser-js-glue"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [],
+      "summary": "Typst modern Rust typesetting & PDF/SVG compiler (official WebAssembly)",
+      "source": {
+        "kind": "npm-wasm",
+        "npm": "@myriaddreamin/typst-ts-web-compiler",
+        "pattern": "*.wasm"
       }
     },
     {
