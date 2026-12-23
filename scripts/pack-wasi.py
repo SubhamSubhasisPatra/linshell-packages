@@ -92,8 +92,9 @@ def cmd_pack(args):
     # Also emit raw .wasm.gz for direct browser/WASI fetch
     wasm_gz_name = f"{args.name}.wasm.gz"
     wasm_gz_path = os.path.join(args.out_dir, wasm_gz_name)
-    with gzip.GzipFile(wasm_gz_path, mode="wb", mtime=0, filename="", compresslevel=9) as gz:
-        gz.write(wasm_bytes)
+    with open(wasm_gz_path, "wb") as raw_f:
+        with gzip.GzipFile(fileobj=raw_f, mode="wb", mtime=0, filename="", compresslevel=9) as gz:
+            gz.write(wasm_bytes)
 
     entry = {
         "category": args.category,
