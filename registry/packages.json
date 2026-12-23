@@ -335,56 +335,6 @@
       }
     },
     {
-      "name": "difft",
-      "version": "0.72.0",
-      "abi": "wasip1",
-      "cli_runnable": true,
-      "category": "dev",
-      "toolchain": "rust-wasip1-simd128",
-      "license": "MIT",
-      "capabilities": [
-        "fs",
-        "simd128",
-        "stdio"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [
-        "difft"
-      ],
-      "summary": "Structural syntax-aware diff tool (AOT WASI + SIMD)",
-      "source": {
-        "kind": "rust",
-        "crate": "difftastic",
-        "extra_flags": ""
-      }
-    },
-    {
-      "name": "dprint",
-      "version": "0.67.2",
-      "abi": "wasip1",
-      "cli_runnable": true,
-      "category": "dev",
-      "toolchain": "rust-wasip1-simd128",
-      "license": "MIT",
-      "capabilities": [
-        "fs",
-        "simd128",
-        "stdio"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [
-        "dprint"
-      ],
-      "summary": "Pluggable, ultra-fast code formatter CLI (AOT WASI + SIMD)",
-      "source": {
-        "kind": "rust",
-        "crate": "dprint",
-        "extra_flags": ""
-      }
-    },
-    {
       "name": "duckdb-wasm",
       "version": "1.29.0",
       "abi": "web-wasm",
@@ -455,31 +405,6 @@
         "repo": "https://github.com/evanw/esbuild.git",
         "ref": "v0.25.0",
         "pkg": "./cmd/esbuild"
-      }
-    },
-    {
-      "name": "fend",
-      "version": "1.5.9",
-      "abi": "wasip1",
-      "cli_runnable": true,
-      "category": "cli",
-      "toolchain": "rust-wasip1-simd128",
-      "license": "MIT",
-      "capabilities": [
-        "fs",
-        "simd128",
-        "stdio"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [
-        "fend"
-      ],
-      "summary": "Arbitrary-precision unit-aware calculator (AOT WASI + SIMD)",
-      "source": {
-        "kind": "rust",
-        "crate": "fend",
-        "extra_flags": ""
       }
     },
     {
@@ -656,81 +581,6 @@
       }
     },
     {
-      "name": "hyperfine",
-      "version": "2.0.0",
-      "abi": "wasip1",
-      "cli_runnable": true,
-      "category": "dev",
-      "toolchain": "rust-wasip1-simd128",
-      "license": "MIT OR Apache-2.0",
-      "capabilities": [
-        "fs",
-        "simd128",
-        "stdio"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [
-        "hyperfine"
-      ],
-      "summary": "Command-line benchmarking tool (AOT WASI + SIMD)",
-      "source": {
-        "kind": "rust",
-        "crate": "hyperfine",
-        "extra_flags": ""
-      }
-    },
-    {
-      "name": "jql",
-      "version": "9.0.6",
-      "abi": "wasip1",
-      "cli_runnable": true,
-      "category": "data",
-      "toolchain": "rust-wasip1-simd128",
-      "license": "MIT OR Apache-2.0",
-      "capabilities": [
-        "fs",
-        "simd128",
-        "stdio"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [
-        "jql"
-      ],
-      "summary": "Fast JSON Query Language CLI (AOT WASI + SIMD)",
-      "source": {
-        "kind": "rust",
-        "crate": "jql",
-        "extra_flags": ""
-      }
-    },
-    {
-      "name": "just",
-      "version": "1.60.0",
-      "abi": "wasip1",
-      "cli_runnable": true,
-      "category": "build",
-      "toolchain": "rust-wasip1-simd128",
-      "license": "CC0-1.0",
-      "capabilities": [
-        "fs",
-        "simd128",
-        "stdio"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [
-        "just"
-      ],
-      "summary": "Modern command runner and Makefile alternative (AOT WASI + SIMD)",
-      "source": {
-        "kind": "rust",
-        "crate": "just",
-        "extra_flags": ""
-      }
-    },
-    {
       "name": "lua",
       "version": "5.4.7",
       "abi": "wasip1",
@@ -854,56 +704,6 @@
         "repo": "https://github.com/johnkerl/miller.git",
         "ref": "v6.13.0",
         "pkg": "./cmd/mlr"
-      }
-    },
-    {
-      "name": "numbat",
-      "version": "1.24.0",
-      "abi": "wasip1",
-      "cli_runnable": true,
-      "category": "cli",
-      "toolchain": "rust-wasip1-simd128",
-      "license": "MIT OR Apache-2.0",
-      "capabilities": [
-        "fs",
-        "simd128",
-        "stdio"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [
-        "numbat"
-      ],
-      "summary": "Statically typed scientific calculator with physical units (AOT WASI + SIMD)",
-      "source": {
-        "kind": "rust",
-        "crate": "numbat-cli",
-        "extra_flags": ""
-      }
-    },
-    {
-      "name": "oxipng",
-      "version": "10.2.1",
-      "abi": "wasip1",
-      "cli_runnable": true,
-      "category": "media",
-      "toolchain": "rust-wasip1-simd128",
-      "license": "MIT",
-      "capabilities": [
-        "fs",
-        "simd128",
-        "stdio"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [
-        "oxipng"
-      ],
-      "summary": "Lossless PNG compression optimizer (AOT WASI + SIMD)",
-      "source": {
-        "kind": "rust",
-        "crate": "oxipng",
-        "extra_flags": "--no-default-features"
       }
     },
     {
@@ -1299,31 +1099,6 @@
       }
     },
     {
-      "name": "taplo",
-      "version": "0.10.0",
-      "abi": "wasip1",
-      "cli_runnable": true,
-      "category": "dev",
-      "toolchain": "rust-wasip1-simd128",
-      "license": "MIT",
-      "capabilities": [
-        "fs",
-        "simd128",
-        "stdio"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [
-        "taplo"
-      ],
-      "summary": "TOML formatter, linter, and query CLI (AOT WASI + SIMD)",
-      "source": {
-        "kind": "rust",
-        "crate": "taplo-cli",
-        "extra_flags": "--no-default-features"
-      }
-    },
-    {
       "name": "typos",
       "version": "1.30.0",
       "abi": "wasip1",
@@ -1422,31 +1197,6 @@
       "source": {
         "kind": "c-recipe",
         "recipe": "wren"
-      }
-    },
-    {
-      "name": "xan",
-      "version": "0.61.0",
-      "abi": "wasip1",
-      "cli_runnable": true,
-      "category": "data",
-      "toolchain": "rust-wasip1-simd128",
-      "license": "Unlicense OR MIT",
-      "capabilities": [
-        "fs",
-        "simd128",
-        "stdio"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [
-        "xan"
-      ],
-      "summary": "Ultra-fast CSV magician and data processor (AOT WASI + SIMD)",
-      "source": {
-        "kind": "rust",
-        "crate": "xan",
-        "extra_flags": ""
       }
     },
     {
