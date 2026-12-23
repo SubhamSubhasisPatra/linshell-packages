@@ -335,6 +335,56 @@
       }
     },
     {
+      "name": "difft",
+      "version": "0.72.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "dev",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "difft"
+      ],
+      "summary": "Structural syntax-aware diff tool (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "difftastic",
+        "extra_flags": ""
+      }
+    },
+    {
+      "name": "dprint",
+      "version": "0.67.2",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "dev",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "dprint"
+      ],
+      "summary": "Pluggable, ultra-fast code formatter CLI (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "dprint",
+        "extra_flags": ""
+      }
+    },
+    {
       "name": "duckdb-wasm",
       "version": "1.29.0",
       "abi": "web-wasm",
@@ -405,6 +455,31 @@
         "repo": "https://github.com/evanw/esbuild.git",
         "ref": "v0.25.0",
         "pkg": "./cmd/esbuild"
+      }
+    },
+    {
+      "name": "fend",
+      "version": "1.5.9",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "cli",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "fend"
+      ],
+      "summary": "Arbitrary-precision unit-aware calculator (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "fend",
+        "extra_flags": ""
       }
     },
     {
@@ -581,6 +656,81 @@
       }
     },
     {
+      "name": "hyperfine",
+      "version": "2.0.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "dev",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "MIT OR Apache-2.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "hyperfine"
+      ],
+      "summary": "Command-line benchmarking tool (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "hyperfine",
+        "extra_flags": ""
+      }
+    },
+    {
+      "name": "jql",
+      "version": "9.0.6",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "data",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "MIT OR Apache-2.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "jql"
+      ],
+      "summary": "Fast JSON Query Language CLI (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "jql",
+        "extra_flags": ""
+      }
+    },
+    {
+      "name": "just",
+      "version": "1.60.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "build",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "CC0-1.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "just"
+      ],
+      "summary": "Modern command runner and Makefile alternative (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "just",
+        "extra_flags": ""
+      }
+    },
+    {
       "name": "lua",
       "version": "5.4.7",
       "abi": "wasip1",
@@ -707,6 +857,81 @@
       }
     },
     {
+      "name": "numbat",
+      "version": "1.24.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "cli",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "MIT OR Apache-2.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "numbat"
+      ],
+      "summary": "Statically typed scientific calculator with physical units (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "numbat-cli",
+        "extra_flags": ""
+      }
+    },
+    {
+      "name": "oxipng",
+      "version": "10.2.1",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "media",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "oxipng"
+      ],
+      "summary": "Lossless PNG compression optimizer (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "oxipng",
+        "extra_flags": "--no-default-features"
+      }
+    },
+    {
+      "name": "pastel",
+      "version": "0.12.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "cli",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "MIT OR Apache-2.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "pastel"
+      ],
+      "summary": "Color generation, conversion, and analysis CLI (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "pastel",
+        "extra_flags": ""
+      }
+    },
+    {
       "name": "pglite-wasm",
       "version": "0.2.17",
       "abi": "web-wasm",
@@ -750,6 +975,31 @@
       "source": {
         "kind": "official-wasi",
         "tool": "php"
+      }
+    },
+    {
+      "name": "prqlc",
+      "version": "0.13.14",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "database",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "prqlc"
+      ],
+      "summary": "PRQL modern pipelined SQL compiler (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "prqlc",
+        "extra_flags": ""
       }
     },
     {
@@ -824,6 +1074,31 @@
       "source": {
         "kind": "c-recipe",
         "recipe": "qjs"
+      }
+    },
+    {
+      "name": "resvg",
+      "version": "0.51.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "media",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "Apache-2.0 OR MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "resvg"
+      ],
+      "summary": "High-precision SVG to PNG renderer (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "resvg",
+        "extra_flags": ""
       }
     },
     {
@@ -950,6 +1225,31 @@
       }
     },
     {
+      "name": "sleek",
+      "version": "0.5.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "database",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "sleek"
+      ],
+      "summary": "Fast SQL code formatter CLI (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "sleek",
+        "extra_flags": ""
+      }
+    },
+    {
       "name": "sqlite3",
       "version": "3.49.1",
       "abi": "wasip1",
@@ -996,6 +1296,31 @@
         "kind": "npm-wasm",
         "npm": "@swc/wasm-web@1.11.5",
         "pattern": "wasm_bg.wasm"
+      }
+    },
+    {
+      "name": "taplo",
+      "version": "0.10.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "dev",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "taplo"
+      ],
+      "summary": "TOML formatter, linter, and query CLI (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "taplo-cli",
+        "extra_flags": "--no-default-features"
       }
     },
     {
@@ -1049,6 +1374,31 @@
       }
     },
     {
+      "name": "wit-bindgen",
+      "version": "0.64.1",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "dev",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "Apache-2.0 OR MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "wit-bindgen"
+      ],
+      "summary": "Bytecode Alliance WIT Component Model bindings generator (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "wit-bindgen-cli",
+        "extra_flags": ""
+      }
+    },
+    {
       "name": "wren",
       "version": "0.4.0",
       "abi": "wasip1",
@@ -1072,6 +1422,31 @@
       "source": {
         "kind": "c-recipe",
         "recipe": "wren"
+      }
+    },
+    {
+      "name": "xan",
+      "version": "0.61.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "data",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "Unlicense OR MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "xan"
+      ],
+      "summary": "Ultra-fast CSV magician and data processor (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "xan",
+        "extra_flags": ""
       }
     },
     {

@@ -13,6 +13,9 @@ on:
         required: true
         default: "aot-v1"
         type: string
+  push:
+    tags:
+      - "build-*"
 
 permissions:
   contents: write
@@ -35,9 +38,9 @@ jobs:
       - name: Compute target build matrix
         id: plan
         env:
-          REQ: ${{ inputs.packages }}
+          REQ: ${{ inputs.packages || 'changed' }}
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.release_tag }}
+          TAG: ${{ inputs.release_tag || 'aot-v1' }}
         run: |
           python3 - <<'PY'
           import json, os, subprocess
@@ -157,7 +160,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    name: "Merge & Publish to ${{ inputs.release_tag }}"
+    name: "Merge & Publish to ${{ inputs.release_tag || 'aot-v1' }}"
     needs: [plan, build]
     if: always() && needs.plan.outputs.count != '0'
     runs-on: ubuntu-latest
@@ -172,7 +175,7 @@ jobs:
       - name: Fetch existing release catalog.json & SHA256SUMS
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.release_tag }}
+          TAG: ${{ inputs.release_tag || 'aot-v1' }}
         run: |
           mkdir -p prev
           gh release download "${TAG}" -p catalog.json -p SHA256SUMS -D prev || true
@@ -180,7 +183,7 @@ jobs:
       - name: Merge & upload release assets
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.release_tag }}
+          TAG: ${{ inputs.release_tag || 'aot-v1' }}
         run: |
           python3 scripts/pack-wasi.py merge \
             --in-dir artifacts \
