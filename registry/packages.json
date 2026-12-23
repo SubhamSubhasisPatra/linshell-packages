@@ -1,0 +1,1230 @@
+{
+  "schema_version": 1,
+  "release_tag": "aot-v1",
+  "abis": {
+    "wasip1": "Standalone wasm32-wasip1 CLI binary runnable directly in ls-wasi.js / aot install.",
+    "wasip1-byson": "Byson-patched wasm32-wasip1 binary with lsnet.js sockets, liblsnrt.a, or Wasm threads.",
+    "web-wasm": "Browser/Emscripten Wasm module intended for web app or JS SDK integration (not direct bash exec).",
+    "sysroot": "Precompiled static C/C++ .a library bundle for WASI cross-compilation."
+  },
+  "packages": [
+    {
+      "name": "actionlint",
+      "version": "1.7.7",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "dev",
+      "toolchain": "go-wasip1",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "actionlint"
+      ],
+      "summary": "Static checker for GitHub Actions workflow files (AOT WASI)",
+      "source": {
+        "kind": "go",
+        "repo": "https://github.com/rhysd/actionlint.git",
+        "ref": "v1.7.7",
+        "pkg": "./cmd/actionlint"
+      }
+    },
+    {
+      "name": "age",
+      "version": "1.2.1",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "security",
+      "toolchain": "go-wasip1",
+      "license": "BSD-3-Clause",
+      "capabilities": [
+        "fs",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "age"
+      ],
+      "summary": "Simple, modern file encryption tool (AOT WASI)",
+      "source": {
+        "kind": "go",
+        "repo": "https://github.com/FiloSottile/age.git",
+        "ref": "v1.2.1",
+        "pkg": "./cmd/age"
+      }
+    },
+    {
+      "name": "age-keygen",
+      "version": "1.2.1",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "security",
+      "toolchain": "go-wasip1",
+      "license": "BSD-3-Clause",
+      "capabilities": [
+        "fs",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "age-keygen"
+      ],
+      "summary": "Generate age X25519 encryption key pairs (AOT WASI)",
+      "source": {
+        "kind": "go",
+        "repo": "https://github.com/FiloSottile/age.git",
+        "ref": "v1.2.1",
+        "pkg": "./cmd/age-keygen"
+      }
+    },
+    {
+      "name": "b3sum",
+      "version": "1.5.5",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "security",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "Apache-2.0 OR CC0-1.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "b3sum"
+      ],
+      "summary": "BLAKE3 cryptographic hash tool at Wasm SIMD speed (AOT WASI)",
+      "source": {
+        "kind": "rust",
+        "crate": "b3sum",
+        "extra_flags": "--no-default-features"
+      }
+    },
+    {
+      "name": "biome-wasm",
+      "version": "1.9.4",
+      "abi": "web-wasm",
+      "cli_runnable": false,
+      "category": "dev",
+      "toolchain": "upstream-wasm",
+      "license": "MIT OR Apache-2.0",
+      "capabilities": [
+        "browser-js-glue"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "biome-wasm"
+      ],
+      "summary": "Biome ultra-fast JS/TS/JSON/CSS formatter & linter (Wasm)",
+      "source": {
+        "kind": "npm-wasm",
+        "npm": "@biomejs/wasm-web@1.9.4",
+        "pattern": "biome_wasm_bg.wasm"
+      }
+    },
+    {
+      "name": "brotli",
+      "version": "1.1.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "compression",
+      "toolchain": "wasi-sdk-25-simd128",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [
+        "wasi-libc"
+      ],
+      "runtime_deps": [],
+      "links": [
+        "brotli"
+      ],
+      "summary": "Google Brotli high-ratio compression CLI (AOT WASI + SIMD)",
+      "source": {
+        "kind": "c-recipe",
+        "recipe": "brotli"
+      }
+    },
+    {
+      "name": "bzip2",
+      "version": "1.0.8",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "compression",
+      "toolchain": "wasi-sdk-25-simd128",
+      "license": "bzip2-1.0.6",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [
+        "wasi-libc"
+      ],
+      "runtime_deps": [],
+      "links": [
+        "bzip2"
+      ],
+      "summary": "bzip2 block-sorting file compressor (AOT WASI + SIMD)",
+      "source": {
+        "kind": "c-recipe",
+        "recipe": "bzip2"
+      }
+    },
+    {
+      "name": "choose",
+      "version": "1.3.6",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "cli",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "GPL-3.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "choose"
+      ],
+      "summary": "Human-friendly fast alternative to cut and awk (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "choose",
+        "extra_flags": ""
+      }
+    },
+    {
+      "name": "cmark",
+      "version": "0.31.1",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "docs",
+      "toolchain": "wasi-sdk-25-simd128",
+      "license": "BSD-2-Clause",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [
+        "wasi-libc"
+      ],
+      "runtime_deps": [],
+      "links": [
+        "cmark"
+      ],
+      "summary": "CommonMark C reference Markdown parser/renderer (AOT WASI + SIMD)",
+      "source": {
+        "kind": "c-recipe",
+        "recipe": "cmark"
+      }
+    },
+    {
+      "name": "comrak",
+      "version": "0.36.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "docs",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "BSD-2-Clause",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "comrak"
+      ],
+      "summary": "GitHub Flavored Markdown (GFM) to HTML compiler (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "comrak",
+        "extra_flags": ""
+      }
+    },
+    {
+      "name": "csview",
+      "version": "1.3.2",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "data",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "csview"
+      ],
+      "summary": "High-performance CSV/TSV pretty table viewer (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "csview",
+        "extra_flags": ""
+      }
+    },
+    {
+      "name": "cue",
+      "version": "0.12.1",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "data",
+      "toolchain": "go-wasip1",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "fs",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "cue"
+      ],
+      "summary": "CUE data validation & configuration language CLI (AOT WASI)",
+      "source": {
+        "kind": "go",
+        "repo": "https://github.com/cue-lang/cue.git",
+        "ref": "v0.12.1",
+        "pkg": "./cmd/cue"
+      }
+    },
+    {
+      "name": "dasel",
+      "version": "2.8.1",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "data",
+      "toolchain": "go-wasip1",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "dasel"
+      ],
+      "summary": "Query and update JSON, YAML, TOML, XML, CSV (AOT WASI)",
+      "source": {
+        "kind": "go",
+        "repo": "https://github.com/TomWright/dasel.git",
+        "ref": "v2.8.1",
+        "pkg": "./cmd/dasel"
+      }
+    },
+    {
+      "name": "duckdb-wasm",
+      "version": "1.29.0",
+      "abi": "web-wasm",
+      "cli_runnable": false,
+      "category": "database",
+      "toolchain": "upstream-wasm",
+      "license": "MIT",
+      "capabilities": [
+        "browser-js-glue"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "duckdb-wasm"
+      ],
+      "summary": "DuckDB official analytical SQL database engine (Wasm EH)",
+      "source": {
+        "kind": "npm-wasm",
+        "npm": "@duckdb/duckdb-wasm@1.29.0",
+        "pattern": "duckdb-eh.wasm"
+      }
+    },
+    {
+      "name": "envsubst",
+      "version": "1.4.3",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "cli",
+      "toolchain": "go-wasip1",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "envsubst"
+      ],
+      "summary": "Environment variable substitution for config templates (AOT WASI)",
+      "source": {
+        "kind": "go",
+        "repo": "https://github.com/a8m/envsubst.git",
+        "ref": "v1.4.3",
+        "pkg": "./cmd/envsubst"
+      }
+    },
+    {
+      "name": "esbuild",
+      "version": "0.25.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "build",
+      "toolchain": "go-wasip1",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "esbuild"
+      ],
+      "summary": "Extremely fast JS/TS bundler and minifier (AOT WASI)",
+      "source": {
+        "kind": "go",
+        "repo": "https://github.com/evanw/esbuild.git",
+        "ref": "v0.25.0",
+        "pkg": "./cmd/esbuild"
+      }
+    },
+    {
+      "name": "ffmpeg-wasm",
+      "version": "0.12.9",
+      "abi": "web-wasm",
+      "cli_runnable": false,
+      "category": "media",
+      "toolchain": "upstream-wasm",
+      "license": "LGPL-2.1",
+      "capabilities": [
+        "browser-js-glue"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "ffmpeg-wasm"
+      ],
+      "summary": "FFmpeg official audio/video transcoder core (Wasm)",
+      "source": {
+        "kind": "npm-wasm",
+        "npm": "@ffmpeg/core@0.12.9",
+        "pattern": "ffmpeg-core.wasm"
+      }
+    },
+    {
+      "name": "gofumpt",
+      "version": "0.7.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "dev",
+      "toolchain": "go-wasip1",
+      "license": "BSD-3-Clause",
+      "capabilities": [
+        "fs",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "gofumpt"
+      ],
+      "summary": "Stricter gofmt formatter for Go code (AOT WASI)",
+      "source": {
+        "kind": "go",
+        "repo": "https://github.com/mvdan/gofumpt.git",
+        "ref": "v0.7.0",
+        "pkg": "."
+      }
+    },
+    {
+      "name": "gojq",
+      "version": "0.12.17",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "data",
+      "toolchain": "go-wasip1",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "gojq"
+      ],
+      "summary": "Pure-Go jq implementation with YAML support (AOT WASI)",
+      "source": {
+        "kind": "go",
+        "repo": "https://github.com/itchyny/gojq.git",
+        "ref": "v0.12.17",
+        "pkg": "./cmd/gojq"
+      }
+    },
+    {
+      "name": "grex",
+      "version": "1.4.5",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "dev",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "grex"
+      ],
+      "summary": "Generate regular expressions from user-provided test cases (AOT WASI)",
+      "source": {
+        "kind": "rust",
+        "crate": "grex",
+        "extra_flags": ""
+      }
+    },
+    {
+      "name": "hcl2json",
+      "version": "0.6.5",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "data",
+      "toolchain": "go-wasip1",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "fs",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "hcl2json"
+      ],
+      "summary": "Convert Terraform HCL2 configuration to JSON (AOT WASI)",
+      "source": {
+        "kind": "go",
+        "repo": "https://github.com/tmccombs/hcl2json.git",
+        "ref": "v0.6.5",
+        "pkg": "."
+      }
+    },
+    {
+      "name": "hexyl",
+      "version": "0.16.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "cli",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "Apache-2.0 OR MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "hexyl"
+      ],
+      "summary": "Colorized command-line hex viewer (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "hexyl",
+        "extra_flags": ""
+      }
+    },
+    {
+      "name": "htmlq",
+      "version": "0.4.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "data",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "htmlq"
+      ],
+      "summary": "Like jq, but for HTML using CSS selectors (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "htmlq",
+        "extra_flags": ""
+      }
+    },
+    {
+      "name": "lua",
+      "version": "5.4.7",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "runtime",
+      "toolchain": "wasi-sdk-25-simd128",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "sjlj",
+        "stdio"
+      ],
+      "build_deps": [
+        "wasi-libc"
+      ],
+      "runtime_deps": [],
+      "links": [
+        "lua"
+      ],
+      "summary": "Lua 5.4.7 scripting interpreter (AOT WASI + SIMD)",
+      "source": {
+        "kind": "c-recipe",
+        "recipe": "lua"
+      }
+    },
+    {
+      "name": "lz4",
+      "version": "1.10.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "compression",
+      "toolchain": "wasi-sdk-25-simd128",
+      "license": "BSD-2-Clause",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [
+        "wasi-libc"
+      ],
+      "runtime_deps": [],
+      "links": [
+        "lz4"
+      ],
+      "summary": "Extremely fast LZ4 compression CLI (AOT WASI + SIMD)",
+      "source": {
+        "kind": "c-recipe",
+        "recipe": "lz4"
+      }
+    },
+    {
+      "name": "magick-wasm",
+      "version": "0.0.34",
+      "abi": "web-wasm",
+      "cli_runnable": false,
+      "category": "media",
+      "toolchain": "upstream-wasm",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "browser-js-glue"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "magick-wasm"
+      ],
+      "summary": "ImageMagick official image processing engine (Wasm)",
+      "source": {
+        "kind": "npm-wasm",
+        "npm": "@imagemagick/magick-wasm@0.0.34",
+        "pattern": "magick.wasm"
+      }
+    },
+    {
+      "name": "mdbook",
+      "version": "0.4.48",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "docs",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "MPL-2.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "mdbook"
+      ],
+      "summary": "Create modern documentation books from Markdown (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "mdbook",
+        "extra_flags": "--no-default-features"
+      }
+    },
+    {
+      "name": "mlr",
+      "version": "6.13.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "data",
+      "toolchain": "go-wasip1",
+      "license": "BSD-2-Clause",
+      "capabilities": [
+        "fs",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "mlr"
+      ],
+      "summary": "Miller: awk/sed/cut/join/sort for CSV, TSV, JSON, NDJSON (AOT WASI)",
+      "source": {
+        "kind": "go",
+        "repo": "https://github.com/johnkerl/miller.git",
+        "ref": "v6.13.0",
+        "pkg": "./cmd/mlr"
+      }
+    },
+    {
+      "name": "pglite-wasm",
+      "version": "0.2.17",
+      "abi": "web-wasm",
+      "cli_runnable": false,
+      "category": "database",
+      "toolchain": "upstream-wasm",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "browser-js-glue"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "pglite-wasm"
+      ],
+      "summary": "PostgreSQL 17 single-user database engine (PGlite Wasm)",
+      "source": {
+        "kind": "npm-wasm",
+        "npm": "@electric-sql/pglite@0.2.17",
+        "pattern": "postgres.wasm"
+      }
+    },
+    {
+      "name": "php",
+      "version": "8.2.6",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "runtime",
+      "toolchain": "upstream-wasi",
+      "license": "PHP-3.01",
+      "capabilities": [
+        "fs",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "php"
+      ],
+      "summary": "PHP 8.2 official WebAssembly WASI runtime",
+      "source": {
+        "kind": "official-wasi",
+        "tool": "php"
+      }
+    },
+    {
+      "name": "pulldown-cmark",
+      "version": "0.13.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "docs",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "pulldown-cmark"
+      ],
+      "summary": "Ultra-fast CommonMark Markdown to HTML compiler (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "pulldown-cmark",
+        "extra_flags": ""
+      }
+    },
+    {
+      "name": "python-wasi",
+      "version": "3.12.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "runtime",
+      "toolchain": "upstream-wasm",
+      "license": "PSF-2.0",
+      "capabilities": [
+        "fs",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "python-wasi"
+      ],
+      "summary": "Official VMware Labs CPython 3.12 standalone WASI runtime",
+      "source": {
+        "kind": "official-wasi",
+        "tool": "python-wasi"
+      }
+    },
+    {
+      "name": "qjs",
+      "version": "0.9.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "runtime",
+      "toolchain": "wasi-sdk-25-simd128",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [
+        "wasi-libc"
+      ],
+      "runtime_deps": [],
+      "links": [
+        "qjs"
+      ],
+      "summary": "QuickJS-NG ES2023 JavaScript engine (AOT WASI + SIMD)",
+      "source": {
+        "kind": "c-recipe",
+        "recipe": "qjs"
+      }
+    },
+    {
+      "name": "rg",
+      "version": "14.1.1",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "cli",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "MIT OR Unlicense",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "rg"
+      ],
+      "summary": "ripgrep line-oriented recursive regex search (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "ripgrep",
+        "extra_flags": "--no-default-features"
+      }
+    },
+    {
+      "name": "rsign",
+      "version": "0.6.4",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "security",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "rsign"
+      ],
+      "summary": "Minisign-compatible Ed25519 file signing & verification (AOT WASI)",
+      "source": {
+        "kind": "rust",
+        "crate": "rsign2",
+        "extra_flags": ""
+      }
+    },
+    {
+      "name": "ruby",
+      "version": "3.3.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "runtime",
+      "toolchain": "upstream-wasi",
+      "license": "Ruby OR BSD-2-Clause",
+      "capabilities": [
+        "fs",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "ruby"
+      ],
+      "summary": "CRuby 3.3 official WebAssembly WASI runtime",
+      "source": {
+        "kind": "official-wasi",
+        "tool": "ruby"
+      }
+    },
+    {
+      "name": "sd",
+      "version": "1.0.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "cli",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "sd"
+      ],
+      "summary": "Intuitive find & replace CLI, faster than sed (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "sd",
+        "extra_flags": ""
+      }
+    },
+    {
+      "name": "shfmt",
+      "version": "3.10.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "dev",
+      "toolchain": "go-wasip1",
+      "license": "BSD-3-Clause",
+      "capabilities": [
+        "fs",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "shfmt"
+      ],
+      "summary": "Shell parser and formatter (AOT WASI)",
+      "source": {
+        "kind": "go",
+        "repo": "https://github.com/mvdan/sh.git",
+        "ref": "v3.10.0",
+        "pkg": "./cmd/shfmt"
+      }
+    },
+    {
+      "name": "sqlite3",
+      "version": "3.49.1",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "database",
+      "toolchain": "wasi-sdk-25-simd128",
+      "license": "Public-Domain",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [
+        "wasi-libc"
+      ],
+      "runtime_deps": [],
+      "links": [
+        "sqlite3"
+      ],
+      "summary": "SQLite 3 CLI with FTS5, JSON1, R-Tree (AOT WASI + SIMD)",
+      "source": {
+        "kind": "c-recipe",
+        "recipe": "sqlite3"
+      }
+    },
+    {
+      "name": "swc-wasm",
+      "version": "1.11.5",
+      "abi": "web-wasm",
+      "cli_runnable": false,
+      "category": "build",
+      "toolchain": "upstream-wasm",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "browser-js-glue"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "swc-wasm"
+      ],
+      "summary": "SWC Rust-based JavaScript/TypeScript compiler (Wasm)",
+      "source": {
+        "kind": "npm-wasm",
+        "npm": "@swc/wasm-web@1.11.5",
+        "pattern": "wasm_bg.wasm"
+      }
+    },
+    {
+      "name": "typos",
+      "version": "1.30.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "dev",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "MIT OR Apache-2.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "typos"
+      ],
+      "summary": "Blazing-fast source code spell checker (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "typos-cli",
+        "extra_flags": ""
+      }
+    },
+    {
+      "name": "wasm-tools",
+      "version": "1.225.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "dev",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "wasm-tools"
+      ],
+      "summary": "Bytecode Alliance WebAssembly CLI toolkit (validate/parse/print/strip)",
+      "source": {
+        "kind": "rust",
+        "crate": "wasm-tools",
+        "extra_flags": ""
+      }
+    },
+    {
+      "name": "wren",
+      "version": "0.4.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "runtime",
+      "toolchain": "wasi-sdk-25-simd128",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [
+        "wasi-libc"
+      ],
+      "runtime_deps": [],
+      "links": [
+        "wren"
+      ],
+      "summary": "Wren fast class-based scripting VM (AOT WASI + SIMD)",
+      "source": {
+        "kind": "c-recipe",
+        "recipe": "wren"
+      }
+    },
+    {
+      "name": "xxd",
+      "version": "9.1.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "cli",
+      "toolchain": "wasi-sdk-25-simd128",
+      "license": "Vim",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [
+        "wasi-libc"
+      ],
+      "runtime_deps": [],
+      "links": [
+        "xxd"
+      ],
+      "summary": "Hex dump and reverse hex dump utility (AOT WASI)",
+      "source": {
+        "kind": "c-recipe",
+        "recipe": "xxd"
+      }
+    },
+    {
+      "name": "yamlfmt",
+      "version": "0.16.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "dev",
+      "toolchain": "go-wasip1",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "fs",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "yamlfmt"
+      ],
+      "summary": "Google extensible YAML formatter (AOT WASI)",
+      "source": {
+        "kind": "go",
+        "repo": "https://github.com/google/yamlfmt.git",
+        "ref": "v0.16.0",
+        "pkg": "./cmd/yamlfmt"
+      }
+    },
+    {
+      "name": "yj",
+      "version": "5.1.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "data",
+      "toolchain": "go-wasip1",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "fs",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "yj"
+      ],
+      "summary": "Convert between YAML, TOML, JSON, and HCL (AOT WASI)",
+      "source": {
+        "kind": "go",
+        "repo": "https://github.com/sclevine/yj.git",
+        "ref": "v5.1.0",
+        "pkg": "."
+      }
+    },
+    {
+      "name": "yq",
+      "version": "4.45.1",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "data",
+      "toolchain": "go-wasip1",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "yq"
+      ],
+      "summary": "YAML, JSON, XML, CSV and TOML processor (AOT WASI)",
+      "source": {
+        "kind": "go",
+        "repo": "https://github.com/mikefarah/yq.git",
+        "ref": "v4.45.1",
+        "pkg": "."
+      }
+    },
+    {
+      "name": "zopfli",
+      "version": "1.0.3",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "compression",
+      "toolchain": "wasi-sdk-25-simd128",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [
+        "wasi-libc"
+      ],
+      "runtime_deps": [],
+      "links": [
+        "zopfli"
+      ],
+      "summary": "Google Zopfli ultra-high-ratio gzip/deflate compressor (AOT WASI + SIMD)",
+      "source": {
+        "kind": "c-recipe",
+        "recipe": "zopfli"
+      }
+    },
+    {
+      "name": "zoxide",
+      "version": "0.9.7",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "cli",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "zoxide"
+      ],
+      "summary": "Smarter cd command that learns your habits (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "zoxide",
+        "extra_flags": ""
+      }
+    }
+  ]
+}

@@ -44,6 +44,14 @@ sys.exit(1)
     curl -fsSL "$PHP_URL" -o "$OUT_WASM"
     ;;
 
+  python-wasi)
+    cd "$WORK"
+    PY_URL="$(curl -fsSL "https://api.github.com/repos/vmware-labs/webassembly-language-runtimes/releases?per_page=30" \
+      | python3 -c 'import json,sys; print(next(a["browser_download_url"] for r in json.load(sys.stdin) for a in r.get("assets",[]) if a["name"].startswith("python-3.12") and a["name"].endswith(".wasm")))')"
+    echo "Downloading Python WASI from: $PY_URL"
+    curl -fsSL "$PY_URL" -o "$OUT_WASM"
+    ;;
+
   *)
     echo "Unknown official WASI tool: $TOOL" >&2
     exit 1

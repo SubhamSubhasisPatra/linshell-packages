@@ -97,10 +97,13 @@ def cmd_pack(args):
             gz.write(wasm_bytes)
 
     entry = {
+        "abi": args.abi,
         "category": args.category,
+        "cli_runnable": args.abi in ("wasip1", "wasip1-byson"),
         "depends": [],
         "file": tar_name,
         "kind": "program",
+        "license": args.license,
         "links": links,
         "name": args.name,
         "packs": [],
@@ -219,6 +222,8 @@ def main():
     p_pack.add_argument("--js", default="runtime/ls-wasi.js")
     p_pack.add_argument("--link", action="append", default=[])
     p_pack.add_argument("--pages", type=int, default=64)
+    p_pack.add_argument("--abi", default="wasip1")
+    p_pack.add_argument("--license", default="Unknown")
     p_pack.add_argument("--category", default="cli")
     p_pack.add_argument("--toolchain", default="wasi")
     p_pack.add_argument("--out-dir", required=True)

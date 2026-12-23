@@ -1,43 +1,62 @@
 # weblinux-packs
 
-Public AOT WebAssembly (`wasm32-wasip1` + native Emscripten) package artifactory for **[weblinux.dev](https://weblinux.dev)** and **Byson / LinShell (`ss` / `lpkg`)**.
+Public, declarative **AOT WebAssembly (`wasm32`) package artifactory** for **[weblinux.dev](https://weblinux.dev)** and **Byson / LinShell (`aot` / `ss` / `lpkg`)**.
 
-*(Previously named `linshell-packages` — existing `lpkg-v1` release links continue to work automatically via GitHub redirect.)*
+- **Interactive Dependency & ABI Graph Explorer:** https://subhamsubhasispatra.github.io/weblinux-packs/
+- **Live Release Artifactory (`aot-v1`):** https://github.com/SubhamSubhasisPatra/weblinux-packs/releases/tag/aot-v1
+- **Live CDN Mirror (`COEP: require-corp` safe):** `https://weblinux.dev/cdn-packs/aot-v1/`
+- **Legacy Signed iPad Repo (`lpkg-v1`):** https://github.com/SubhamSubhasisPatra/weblinux-packs/releases/tag/lpkg-v1 *(automatic redirect from `linshell-packages`)*
 
-## Releases
+---
 
-| Tag | Contents |
-| :--- | :--- |
-| **`aot-v1`** | Parallel-built native-speed `wasm32-wasip1` (+SIMD) CLI tools, databases, and language runtimes (`sqlite3`, `lua`, `qjs`, `yq`, `esbuild`, `dasel`, `shfmt`, `age`, `gron`, `bc`, `xxd`, `ruby`, `php`, Rust WASI CLIs, and more). |
-| **`lpkg-v1`** | Original signed 40-package LinShell iPad repository (`ed25519` verified). |
+## Architecture & Rules
 
-## Parallel AOT Build Pipeline
+See **[`AGENTS.md`](AGENTS.md)** for the full mandatory rules enforced on every PR, GitHub Action, and AI agent.
 
-All packages in `aot-v1` are compiled in parallel using GitHub Actions free public runners (`ubuntu-latest`, up to 20 parallel workers) via [.github/workflows/build-aot-packs.yml](.github/workflows/build-aot-packs.yml):
+### 1. Why There Is No OS × CPU Matrix
+Every binary here targets universal **`wasm32`** — one compiled `.wasm` file runs identically on macOS, iPadOS, Windows, Linux, Android, Chrome, Safari, and Firefox. Instead of OS/CPU splits, packages are organized strictly by **Wasm ABI**:
 
-- **Go WASI workers:** `GOOS=wasip1 GOARCH=wasm CGO_ENABLED=0`
-- **C/C++ WASI workers:** `wasi-sdk` 25 + `-O3 -msimd128`
-- **Rust WASI workers:** `wasm32-wasip1` + `-C target-feature=+simd128`
-- **Upstream WASI workers:** Official WASI builds (`ruby.wasm`, `php`)
+| ABI | `cli_runnable` | Description |
+| :--- | :---: | :--- |
+| **`wasip1`** | `true` | Standalone `wasm32-wasip1` CLI executable directly in `ls-wasi.js` via `aot install <pkg>` |
+| **`wasip1-byson`** | `true` | Byson-patched WASI binary with `lsnet.js` sockets, `liblsnrt.a`, or Wasm threads |
+| **`web-wasm`** | `false` | Browser/Emscripten Wasm SDK module (e.g. `duckdb-wasm`, `pglite-wasm`, `ffmpeg-wasm`) |
+| **`sysroot`** | `false` | Precompiled static C/C++ `.a` library bundle for cross-compilation |
 
-Each package is published in two formats:
-1. `<name>-<version>.tar.gz` — `lpkg` / `ss` installable package (`manifest.json` + `ls-wasi.js` + `<name>.wasm`)
-2. `<name>.wasm.gz` — gzip-compressed raw WASI binary for direct browser/CLI loading
+### 2. Repository Layout
 
-Plus `index.json`, `catalog.json`, and `SHA256SUMS`.
-
-## Use with `lpkg` / `ss`
-
-```sh
-# Original signed lpkg-v1 repo (default on iPad)
-lpkg update
-lpkg install nano
-
-# New AOT WASI packs (aot-v1)
-lpkg repo https://github.com/SubhamSubhasisPatra/weblinux-packs/releases/download/aot-v1
+```text
+weblinux-packs/
+├── AGENTS.md                        # Mandatory rules for contributors, CI, and AI agents
+├── registry/packages.json           # Single source of truth for all packages, ABIs, deps & licenses
+├── runtime/ls-wasi.js               # WASI preview1 worker runtime bundled into lpkg tarballs
+├── scripts/
+│   ├── validate-registry.py         # Strict CI validator (schema, ABI safety, DAG cycle check)
+│   ├── pack-wasi.py                 # lpkg tarball + .wasm.gz packager & incremental catalog merger
+│   ├── generate-graph-site.py       # Generates interactive GitHub Pages Dependency & ABI Graph
+│   ├── build-c-wasi.sh              # C/C++ wasi-sdk (+simd128) recipes
+│   └── fetch-official-wasm.sh       # Official upstream WASI fetchers
+└── .github/workflows/
+    ├── ci-validate.yml              # Validates registry & scripts on every push/PR
+    ├── build-packages.yml           # Smart parallel matrix builder (builds only changed/requested pkgs)
+    └── deploy-graph-pages.yml       # Auto-deploys interactive Dependency & ABI Graph to GitHub Pages
 ```
 
-## Integrity (`lpkg-v1`)
+### 3. Adding or Updating a Package
+1. Add or update the package entry in [`registry/packages.json`](registry/packages.json) (and a recipe in `scripts/build-c-wasi.sh` only if `source.kind == "c-recipe"`).
+2. Run `python3 scripts/validate-registry.py` locally.
+3. Push to `main` (or trigger **`Build Packages (Declarative Parallel)`** via `workflow_dispatch` with specific package names or `all`).
+4. GitHub Actions compiles only the changed/requested packages in parallel (up to 20 workers), merges them into `aot-v1`, and updates the live GitHub Pages dependency graph automatically.
 
-`lpkg-v1` `SHA256SUMS` is signed with ed25519 (`SHA256SUMS.ed25519`).
-Public key: `cd8b657e1888591fa0b385830f23c767531ff1397dfd713a5d0bfc7edc80f5ae`
+### 4. Using on `weblinux.dev`
+```sh
+aot list
+aot install rg sqlite3 lua brotli esbuild mlr yq b3sum
+```
+
+---
+
+## Integrity & Licences
+- `aot-v1`: Every `.tar.gz` and `.wasm.gz` asset is verified against `SHA256SUMS`.
+- `lpkg-v1`: `SHA256SUMS` is signed with ed25519 (`SHA256SUMS.ed25519`, pubkey `cd8b657e1888591fa0b385830f23c767531ff1397dfd713a5d0bfc7edc80f5ae`).
+- Each packaged open-source program retains its upstream license (recorded per package in `registry/packages.json`).

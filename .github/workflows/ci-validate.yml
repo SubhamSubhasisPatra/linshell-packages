@@ -1,0 +1,23 @@
+name: Validate Registry & Dependency Graph
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: "Validate registry/packages.json & scripts"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run strict registry & DAG validator
+        run: python3 scripts/validate-registry.py registry/packages.json
+
+      - name: Syntax-check Python & shell scripts
+        run: |
+          python3 -m py_compile scripts/pack-wasi.py scripts/validate-registry.py scripts/generate-graph-site.py
+          bash -n scripts/build-c-wasi.sh
+          bash -n scripts/fetch-official-wasm.sh

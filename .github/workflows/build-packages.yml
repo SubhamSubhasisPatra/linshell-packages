@@ -1,0 +1,195 @@
+name: Build Packages (Declarative Parallel)
+
+on:
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: "Comma-separated package names, 'changed', or 'all'"
+        required: true
+        default: "changed"
+        type: string
+      release_tag:
+        description: "GitHub Release tag to merge & publish into"
+        required: true
+        default: "aot-v1"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    name: "Validate & Plan Parallel Matrix"
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Validate registry rules & DAG
+        run: python3 scripts/validate-registry.py registry/packages.json
+
+      - name: Compute target build matrix
+        id: plan
+        env:
+          REQ: ${{ inputs.packages }}
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+
+          reg = json.load(open("registry/packages.json"))
+          all_pkgs = reg["packages"]
+          req = (os.environ.get("REQ") or "changed").strip()
+
+          selected = []
+          if req == "all":
+              selected = all_pkgs
+          elif req == "changed":
+              # Build any package not yet present at its current version in the live release catalog.json
+              live = {}
+              try:
+                  out = subprocess.check_output(
+                      ["gh", "release", "download", os.environ["TAG"], "-p", "catalog.json", "-O", "-"],
+                      stderr=subprocess.DEVNULL, text=True
+                  )
+                  for p in json.loads(out).get("packages", []):
+                      live[p["name"]] = p.get("version")
+              except Exception:
+                  pass
+              selected = [p for p in all_pkgs if live.get(p["name"]) != p["version"]]
+          else:
+              want = {x.strip() for x in req.split(",") if x.strip()}
+              selected = [p for p in all_pkgs if p["name"] in want]
+
+          print(f"Planned {len(selected)} package(s): {[p['name'] for p in selected]}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"count={len(selected)}\n")
+              fh.write(f"matrix={json.dumps({'include': selected})}\n")
+          PY
+
+  build:
+    name: "Build: ${{ matrix.name }} (${{ matrix.abi }})"
+    needs: [plan]
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        if: matrix.source.kind == 'go'
+        with:
+          go-version: "1.24"
+
+      - name: Build ${{ matrix.name }} (${{ matrix.source.kind }})
+        env:
+          RUSTFLAGS: "-C target-feature=+simd128 -C opt-level=3 -C strip=symbols"
+        run: |
+          set -euo pipefail
+          KIND="${{ matrix.source.kind }}"
+          case "$KIND" in
+            go)
+              git clone --depth 1 --branch "${{ matrix.source.ref }}" "${{ matrix.source.repo }}" /tmp/src
+              cd /tmp/src
+              GOOS=wasip1 GOARCH=wasm CGO_ENABLED=0 \
+                go build -trimpath -ldflags="-s -w" -o "${{ github.workspace }}/out.wasm" "${{ matrix.source.pkg }}"
+              ;;
+            rust)
+              rustup target add wasm32-wasip1
+              cargo install "${{ matrix.source.crate }}" \
+                --version "${{ matrix.version }}" \
+                --target wasm32-wasip1 \
+                --locked \
+                ${{ matrix.source.extra_flags }} \
+                --root /tmp/cargo-out
+              cp "$(find /tmp/cargo-out/bin -maxdepth 1 -type f | head -n 1)" "${{ github.workspace }}/out.wasm"
+              ;;
+            c-recipe)
+              curl -fsSL "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-25/wasi-sdk-25.0-x86_64-linux.tar.gz" -o /tmp/wasi-sdk.tar.gz
+              mkdir -p /tmp/wasi-sdk
+              tar xzf /tmp/wasi-sdk.tar.gz -C /tmp/wasi-sdk --strip-components=1
+              bash scripts/build-c-wasi.sh "${{ matrix.source.recipe }}" /tmp/wasi-sdk "${{ github.workspace }}/out.wasm"
+              ;;
+            official-wasi)
+              bash scripts/fetch-official-wasm.sh "${{ matrix.source.tool }}" "${{ github.workspace }}/out.wasm"
+              ;;
+            npm-wasm)
+              mkdir -p /tmp/pkg && cd /tmp/pkg
+              npm pack "${{ matrix.source.npm }}" --silent
+              tar xzf *.tgz
+              WASM_FILE="$(find package -type f -name "${{ matrix.source.pattern }}" | head -n 1)"
+              if [[ -z "$WASM_FILE" ]]; then WASM_FILE="$(find package -type f -name '*.wasm' | head -n 1)"; fi
+              cp "$WASM_FILE" "${{ github.workspace }}/out.wasm"
+              ;;
+            *)
+              echo "Unsupported source.kind: $KIND" >&2; exit 1
+              ;;
+          esac
+          ls -lh "${{ github.workspace }}/out.wasm"
+
+      - name: Package ${{ matrix.name }}
+        run: |
+          python3 scripts/pack-wasi.py pack \
+            --name "${{ matrix.name }}" \
+            --version "${{ matrix.version }}" \
+            --summary "${{ matrix.summary }}" \
+            --wasm out.wasm \
+            --js runtime/ls-wasi.js \
+            --abi "${{ matrix.abi }}" \
+            --license "${{ matrix.license }}" \
+            --category "${{ matrix.category }}" \
+            --toolchain "${{ matrix.toolchain }}" \
+            --out-dir "dist/${{ matrix.name }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pack-${{ matrix.name }}
+          path: dist/${{ matrix.name }}/*
+          if-no-files-found: error
+
+  publish:
+    name: "Merge & Publish to ${{ inputs.release_tag }}"
+    needs: [plan, build]
+    if: always() && needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pack-*
+          path: artifacts
+
+      - name: Fetch existing release catalog.json & SHA256SUMS
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          mkdir -p prev
+          gh release download "${TAG}" -p catalog.json -p SHA256SUMS -D prev || true
+
+      - name: Merge & upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          python3 scripts/pack-wasi.py merge \
+            --in-dir artifacts \
+            --out-dir release-out \
+            --tag "${TAG}" \
+            --prev-catalog prev/catalog.json \
+            --prev-sums prev/SHA256SUMS
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" release-out/* --clobber
+          else
+            gh release create "${TAG}" release-out/* --title "WebLinux AOT WASI Packs (${TAG})"
+          fi
