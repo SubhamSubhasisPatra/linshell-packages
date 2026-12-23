@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Fetch official upstream WASI WebAssembly releases for languages that already ship official WASI builds.
+# Usage: fetch-official-wasm.sh <tool> <out_wasm>
+TOOL="${1:?tool required}"
+OUT_WASM="${2:?out_wasm required}"
+
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
+mkdir -p "$(dirname "$OUT_WASM")"
+
+case "$TOOL" in
+  ruby)
+    # Official ruby.wasm 3.3 WASI binary
+    cd "$WORK"
+    curl -fsSL "https://github.com/ruby/ruby.wasm/releases/download/2.7.1/ruby-3.3-wasm32-unknown-wasip1-full.tar.gz" -o ruby.tar.gz
+    tar xzf ruby.tar.gz
+    WASM_PATH="$(find . -name 'ruby' -o -name 'ruby.wasm' | head -n 1)"
+    cp "$WASM_PATH" "$OUT_WASM"
+    ;;
+
+  php)
+    # Official VMware Labs WebAssembly Language Runtimes PHP 8.2 WASI CLI
+    cd "$WORK"
+    curl -fsSL "https://github.com/vmware-labs/webassembly-language-runtimes/releases/download/php%2F8.2.6%2B20230707-1729b8a/php-8.2.6.wasm" -o "$OUT_WASM"
+    ;;
+
+  *)
+    echo "Unknown official WASI tool: $TOOL" >&2
+    exit 1
+    ;;
+esac
+
+ls -lh "$OUT_WASM"

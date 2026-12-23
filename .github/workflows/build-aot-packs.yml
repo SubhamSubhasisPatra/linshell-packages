@@ -1,0 +1,383 @@
+name: Build AOT WASI Packs (Parallel Workers)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "GitHub Release tag to publish to"
+        required: true
+        default: "aot-v1"
+        type: string
+  push:
+    tags:
+      - "aot-v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aot-packs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1) Go -> wasm32-wasip1 parallel workers (GOOS=wasip1 GOARCH=wasm)
+  # ---------------------------------------------------------------------------
+  build-go-wasi:
+    name: "Go WASI: ${{ matrix.name }}"
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: yq
+            version: "4.45.1"
+            repo: "https://github.com/mikefarah/yq.git"
+            ref: "v4.45.1"
+            pkg: "."
+            summary: "YAML, JSON, XML, CSV and TOML processor (AOT WASI)"
+            category: "data"
+            links: "yq"
+          - name: esbuild
+            version: "0.25.0"
+            repo: "https://github.com/evanw/esbuild.git"
+            ref: "v0.25.0"
+            pkg: "./cmd/esbuild"
+            summary: "Extremely fast JS/TS bundler and minifier (AOT WASI)"
+            category: "build"
+            links: "esbuild"
+          - name: dasel
+            version: "2.8.1"
+            repo: "https://github.com/TomWright/dasel.git"
+            ref: "v2.8.1"
+            pkg: "./cmd/dasel"
+            summary: "Query and update JSON, YAML, TOML, XML, CSV (AOT WASI)"
+            category: "data"
+            links: "dasel"
+          - name: shfmt
+            version: "3.10.0"
+            repo: "https://github.com/mvdan/sh.git"
+            ref: "v3.10.0"
+            pkg: "./cmd/shfmt"
+            summary: "Shell parser and formatter (AOT WASI)"
+            category: "dev"
+            links: "shfmt"
+          - name: age
+            version: "1.2.1"
+            repo: "https://github.com/FiloSottile/age.git"
+            ref: "v1.2.1"
+            pkg: "./cmd/age"
+            summary: "Simple, modern file encryption tool (AOT WASI)"
+            category: "security"
+            links: "age"
+          - name: gron
+            version: "0.7.1"
+            repo: "https://github.com/tomnomnom/gron.git"
+            ref: "v0.7.1"
+            pkg: "."
+            summary: "Make JSON greppable (AOT WASI)"
+            category: "data"
+            links: "gron"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+
+      - name: Compile ${{ matrix.name }} to wasm32-wasip1
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch "${{ matrix.ref }}" "${{ matrix.repo }}" /tmp/src
+          cd /tmp/src
+          GOOS=wasip1 GOARCH=wasm CGO_ENABLED=0 \
+            go build -trimpath -ldflags="-s -w" -o "${{ github.workspace }}/out.wasm" "${{ matrix.pkg }}"
+          ls -lh "${{ github.workspace }}/out.wasm"
+
+      - name: Package ${{ matrix.name }} for lpkg/weblinux
+        run: |
+          python3 scripts/pack-wasi.py pack \
+            --name "${{ matrix.name }}" \
+            --version "${{ matrix.version }}" \
+            --summary "${{ matrix.summary }}" \
+            --wasm out.wasm \
+            --js runtime/ls-wasi.js \
+            --category "${{ matrix.category }}" \
+            --toolchain "go-wasip1" \
+            --out-dir "dist/${{ matrix.name }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pack-go-${{ matrix.name }}
+          path: dist/${{ matrix.name }}/*
+          if-no-files-found: error
+
+  # ---------------------------------------------------------------------------
+  # 2) C / C++ -> wasm32-wasip1 (+simd128) parallel workers via wasi-sdk
+  # ---------------------------------------------------------------------------
+  build-c-wasi:
+    name: "C WASI: ${{ matrix.name }}"
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: sqlite3
+            version: "3.49.1"
+            summary: "SQLite 3 CLI with FTS5, JSON1, R-Tree (AOT WASI + SIMD)"
+            category: "database"
+            links: "sqlite3"
+          - name: lua
+            version: "5.4.7"
+            summary: "Lua 5.4.7 scripting interpreter (AOT WASI + SIMD)"
+            category: "runtime"
+            links: "lua"
+          - name: qjs
+            version: "0.9.0"
+            summary: "QuickJS-NG ES2023 JavaScript engine (AOT WASI + SIMD)"
+            category: "runtime"
+            links: "qjs"
+          - name: bc
+            version: "7.0.2"
+            summary: "Fast POSIX bc arbitrary-precision calculator (AOT WASI)"
+            category: "cli"
+            links: "bc"
+          - name: xxd
+            version: "9.1.0"
+            summary: "Hex dump and reverse hex dump utility (AOT WASI)"
+            category: "cli"
+            links: "xxd"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install wasi-sdk 25
+        run: |
+          set -euo pipefail
+          WASI_VER=25
+          WASI_FULL=25.0
+          curl -fsSL "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-${WASI_VER}/wasi-sdk-${WASI_FULL}-x86_64-linux.tar.gz" -o /tmp/wasi-sdk.tar.gz
+          mkdir -p /tmp/wasi-sdk
+          tar xzf /tmp/wasi-sdk.tar.gz -C /tmp/wasi-sdk --strip-components=1
+
+      - name: Compile ${{ matrix.name }} with wasi-sdk
+        run: |
+          bash scripts/build-c-wasi.sh "${{ matrix.name }}" /tmp/wasi-sdk "${{ github.workspace }}/out.wasm"
+
+      - name: Package ${{ matrix.name }} for lpkg/weblinux
+        run: |
+          python3 scripts/pack-wasi.py pack \
+            --name "${{ matrix.name }}" \
+            --version "${{ matrix.version }}" \
+            --summary "${{ matrix.summary }}" \
+            --wasm out.wasm \
+            --js runtime/ls-wasi.js \
+            --category "${{ matrix.category }}" \
+            --toolchain "wasi-sdk-25-simd128" \
+            --out-dir "dist/${{ matrix.name }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pack-c-${{ matrix.name }}
+          path: dist/${{ matrix.name }}/*
+          if-no-files-found: error
+
+  # ---------------------------------------------------------------------------
+  # 3) Rust -> wasm32-wasip1 (+simd128) parallel workers
+  # ---------------------------------------------------------------------------
+  build-rust-wasi:
+    name: "Rust WASI: ${{ matrix.name }}"
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: hexyl
+            version: "0.16.0"
+            crate: "hexyl"
+            bin: "hexyl"
+            extra_flags: ""
+            summary: "Colorized command-line hex viewer (AOT WASI + SIMD)"
+            category: "cli"
+            links: "hexyl"
+          - name: sd
+            version: "1.0.0"
+            crate: "sd"
+            bin: "sd"
+            extra_flags: ""
+            summary: "Intuitive find & replace CLI, faster than sed (AOT WASI + SIMD)"
+            category: "cli"
+            links: "sd"
+          - name: tokei
+            version: "12.1.2"
+            crate: "tokei"
+            bin: "tokei"
+            extra_flags: "--no-default-features"
+            summary: "Blazing fast code statistics counter (AOT WASI + SIMD)"
+            category: "dev"
+            links: "tokei"
+          - name: rg
+            version: "14.1.1"
+            crate: "ripgrep"
+            bin: "rg"
+            extra_flags: "--no-default-features"
+            summary: "ripgrep line-oriented recursive regex search (AOT WASI + SIMD)"
+            category: "cli"
+            links: "rg"
+          - name: typst
+            version: "0.13.0"
+            crate: "typst-cli"
+            bin: "typst"
+            extra_flags: "--no-default-features"
+            summary: "Modern markup-based typesetting compiler (AOT WASI + SIMD)"
+            category: "docs"
+            links: "typst"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Rust + wasm32-wasip1 target
+        run: |
+          rustup target add wasm32-wasip1
+          rustc --version
+
+      - name: Compile ${{ matrix.crate }} to wasm32-wasip1
+        env:
+          RUSTFLAGS: "-C target-feature=+simd128 -C opt-level=3 -C strip=symbols"
+        run: |
+          set -euo pipefail
+          cargo install "${{ matrix.crate }}" \
+            --version "${{ matrix.version }}" \
+            --target wasm32-wasip1 \
+            --locked \
+            ${{ matrix.extra_flags }} \
+            --root /tmp/cargo-out
+          WASM_BIN="$(find /tmp/cargo-out/bin -maxdepth 1 -type f | head -n 1)"
+          cp "$WASM_BIN" "${{ github.workspace }}/out.wasm"
+          ls -lh "${{ github.workspace }}/out.wasm"
+
+      - name: Package ${{ matrix.name }} for lpkg/weblinux
+        run: |
+          python3 scripts/pack-wasi.py pack \
+            --name "${{ matrix.name }}" \
+            --version "${{ matrix.version }}" \
+            --summary "${{ matrix.summary }}" \
+            --wasm out.wasm \
+            --js runtime/ls-wasi.js \
+            --category "${{ matrix.category }}" \
+            --toolchain "rust-wasip1-simd128" \
+            --out-dir "dist/${{ matrix.name }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pack-rust-${{ matrix.name }}
+          path: dist/${{ matrix.name }}/*
+          if-no-files-found: error
+
+  # ---------------------------------------------------------------------------
+  # 4) Official Upstream WASI Language Runtimes (parallel)
+  # ---------------------------------------------------------------------------
+  fetch-official-wasi:
+    name: "Official WASI: ${{ matrix.name }}"
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: ruby
+            version: "3.3.0"
+            summary: "CRuby 3.3 official WebAssembly WASI runtime"
+            category: "runtime"
+            links: "ruby"
+          - name: php
+            version: "8.2.6"
+            summary: "PHP 8.2 official WebAssembly WASI runtime"
+            category: "runtime"
+            links: "php"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch official ${{ matrix.name }} WASI binary
+        run: |
+          bash scripts/fetch-official-wasm.sh "${{ matrix.name }}" "${{ github.workspace }}/out.wasm"
+
+      - name: Package ${{ matrix.name }} for lpkg/weblinux
+        run: |
+          python3 scripts/pack-wasi.py pack \
+            --name "${{ matrix.name }}" \
+            --version "${{ matrix.version }}" \
+            --summary "${{ matrix.summary }}" \
+            --wasm out.wasm \
+            --js runtime/ls-wasi.js \
+            --category "${{ matrix.category }}" \
+            --toolchain "upstream-wasi" \
+            --out-dir "dist/${{ matrix.name }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pack-official-${{ matrix.name }}
+          path: dist/${{ matrix.name }}/*
+          if-no-files-found: error
+
+  # ---------------------------------------------------------------------------
+  # 5) Merge all parallel worker outputs & publish GitHub Release artifactory
+  # ---------------------------------------------------------------------------
+  publish-release:
+    name: "Publish Artifactory Release"
+    runs-on: ubuntu-latest
+    needs: [build-go-wasi, build-c-wasi, build-rust-wasi, fetch-official-wasi]
+    if: always()
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download all built pack artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: pack-*
+          path: artifacts
+
+      - name: Merge index.json, catalog.json, and SHA256SUMS
+        env:
+          TAG: ${{ inputs.release_tag || github.ref_name || 'aot-v1' }}
+        run: |
+          set -euo pipefail
+          RELEASE_TAG="${TAG}"
+          if [[ "$RELEASE_TAG" == "main" || -z "$RELEASE_TAG" ]]; then
+            RELEASE_TAG="aot-v1"
+          fi
+          echo "RELEASE_TAG=${RELEASE_TAG}" >> "$GITHUB_ENV"
+          python3 scripts/pack-wasi.py merge \
+            --in-dir artifacts \
+            --out-dir release-out \
+            --tag "${RELEASE_TAG}"
+          ls -lh release-out/
+
+      - name: Publish to GitHub Release (${{ env.RELEASE_TAG }})
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            gh release upload "${RELEASE_TAG}" release-out/* --clobber
+          else
+            gh release create "${RELEASE_TAG}" release-out/* \
+              --title "WebLinux AOT WASI Packs (${RELEASE_TAG})" \
+              --notes "Native-speed AOT-compiled wasm32-wasip1 packages built in parallel by GitHub Actions for weblinux.dev and Byson/LinShell."
+          fi
+
+      - name: Write build summary table
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          cat = json.load(open("release-out/catalog.json"))
+          print(f"## WebLinux AOT WASI Packs (`{cat['tag']}`) — {cat['count']} packages published\n")
+          print("| Package | Version | Category | Toolchain | Raw Wasm | Gzip `.wasm.gz` | `lpkg` `.tar.gz` |")
+          print("| :--- | :--- | :--- | :--- | ---: | ---: | ---: |")
+          for p in cat["packages"]:
+              print(
+                  f"| `{p['name']}` | `{p['version']}` | {p['category']} | `{p['toolchain']}` "
+                  f"| {p['wasm_raw_size']/1024:.0f} KiB | {p['wasm_gz_size']/1024:.0f} KiB | {p['size']/1024:.0f} KiB |"
+              )
+          PY
