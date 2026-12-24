@@ -149,7 +149,13 @@ jobs:
               cd /tmp/src
               cargo build --release --target wasm32-unknown-unknown --package "${{ matrix.source.pkg }}" --lib
               WASM_BUILT="$(find target/wasm32-unknown-unknown/release -maxdepth 1 -name '*.wasm' | head -n 1)"
-              cp "$WASM_BUILT" "${{ github.workspace }}/out.wasm"
+              WB_VER="$(cargo metadata --format-version 1 | python3 -c "import json,sys; m=json.load(sys.stdin); print(next((p['version'] for p in m['packages'] if p['name']=='wasm-bindgen'), '0.2.100'))")"
+              cargo install wasm-bindgen-cli --version "$WB_VER" --locked --root /tmp/wb-cli || cargo install wasm-bindgen-cli --root /tmp/wb-cli
+              mkdir -p /tmp/wb-out
+              /tmp/wb-cli/bin/wasm-bindgen --target web --no-typescript --out-dir /tmp/wb-out --out-name app "$WASM_BUILT"
+              cp /tmp/wb-out/app_bg.wasm "${{ github.workspace }}/out.wasm"
+              cp /tmp/wb-out/app.js "${{ github.workspace }}/out.js"
+              JS_OUT="${{ github.workspace }}/out.js"
               ;;
             official-wasi)
               bash scripts/fetch-official-wasm.sh "${{ matrix.source.tool }}" "${{ github.workspace }}/out.wasm"
