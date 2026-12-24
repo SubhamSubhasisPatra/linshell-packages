@@ -17,15 +17,19 @@ mkdir -p "$W/src" "$W/sys"
 curl -fsSL "$SYSROOT_URL" -o "$W/sys.tar.gz"
 echo "$SYSROOT_SHA  $W/sys.tar.gz" | sha256sum -c -
 tar xzOf "$W/sys.tar.gz" llvm-sysroot.tar.gz | tar xzf - -C "$W/sys"
-rustup toolchain install "$RUST" --profile minimal --target "$TARGET" >/dev/null 2>&1
+rustup toolchain install "$RUST" --profile minimal --component rust-src --target "$TARGET" >/dev/null 2>&1
 
 if [ "$SRC_REPO" = layer ]; then  # the layer's own test programs
   cp -R "$LAYER/." "$W/src/"
 else
-  git -C "$W/src" init -q
+  format=sha1; [ "${#SRC_REF}" != 64 ] || format=sha256
+  git -C "$W/src" init -q --object-format="$format"
   git -C "$W/src" fetch -q --depth 1 "$SRC_REPO" "$SRC_REF"
   git -C "$W/src" checkout -q FETCH_HEAD
   git -C "$W/src" submodule update -q --init --recursive --depth 1
+  # some generate a part of their sources, or expect another repository next to their own
+  if [ -x "$W/src/scripts/vendor-gpui.sh" ]; then (cd "$W/src" && scripts/vendor-gpui.sh >/dev/null); fi
+  if [ "${SRC_REPO##*/}" = plonk ]; then git clone -q --depth 1 https://github.com/ppmpreetham/pharynx "$W/pharynx"; fi
 fi
 
 # RUSTFLAGS would replace the flags the layer sets itself, so these are added to them.
@@ -35,6 +39,13 @@ export BYSON_SYSROOT="$W/sys/usr/share/wasi-sysroot"
 flags="target.$TARGET.rustflags=[\"-Ctarget-feature=+simd128\",\"-Cstrip=symbols\"]"
 start=$SECONDS
 rc=0
+if [ "${SRC_ARGS:-}" = SURVEY ]; then  # only check, and say for every library what is wrong with it
+  BYSON_SURVEY=1 python3 "$LAYER/byson-gui.py" build "$W/src/${SRC_DIR:-.}" -- --config "$flags" >/dev/null 2>"$W/log" || rc=$?
+  grep -E '^SURVEY |^error: failed to run custom build|^byson-gui: |^error: (failed to|no matching|package|could not find|failed)' "$W/log" | sed "s#$W/##g" | cut -c1-60000 || true
+  grep -A40 'failed to run custom build' "$W/log" | grep -vE '^\s*(cargo:|Compiling|Checking|[0-9]+ \|)' | grep -iE 'error|panicked|not found|unsupported|No such' | sed "s#$W/##g" | sort -u | cut -c1-240 | head -25 | sed 's/^/BUILD /' || true
+  echo "surveyed in $((SECONDS - start)) s, exit code $rc"
+  exit 1
+fi
 # shellcheck disable=SC2086  # SRC_ARGS is a list of words
 python3 "$LAYER/byson-gui.py" build "$W/src/${SRC_DIR:-.}" -- --release --config "$flags" ${SRC_ARGS:-} >"$W/built" 2>"$W/log" || rc=$?
 # Errors with the names and lines of files, nothing of their text: no excerpts, no suggested edits, no warnings, nothing
