@@ -17,7 +17,7 @@ mkdir -p "$W/src" "$W/sys"
 curl -fsSL "$SYSROOT_URL" -o "$W/sys.tar.gz"
 echo "$SYSROOT_SHA  $W/sys.tar.gz" | sha256sum -c -
 tar xzOf "$W/sys.tar.gz" llvm-sysroot.tar.gz | tar xzf - -C "$W/sys"
-rustup toolchain install "$RUST" --profile minimal --target "$TARGET" >/dev/null 2>&1
+rustup toolchain install "$RUST" --profile minimal --component rust-src --target "$TARGET" >/dev/null 2>&1
 
 if [ "$SRC_REPO" = layer ]; then  # the layer's own test programs
   cp -R "$LAYER/." "$W/src/"
