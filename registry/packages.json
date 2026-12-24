@@ -109,6 +109,35 @@
       }
     },
     {
+      "name": "battery-pack-estimator",
+      "version": "2026.12.23",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "battery-pack-estimator"
+      ],
+      "summary": "Battery pack estimator (Rust, egui), built unmodified for Byson",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/boyanpp-sudo/battery-pack-estimator",
+        "ref": "640a0dfbe977051920f11a69c4b628ffd86e94a8",
+        "dir": ".",
+        "args": ""
+      }
+    },
+    {
       "name": "biome-wasm",
       "version": "1.9.4",
       "abi": "web-wasm",

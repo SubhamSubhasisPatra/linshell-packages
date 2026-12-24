@@ -6,6 +6,7 @@ Every AI agent, contributor, and GitHub Action working in `SubhamSubhasisPatra/w
 - **NEVER** create ad-hoc workflow files like `build-aot-wave6.yml` or `build-foo.yml`.
 - All packages are declared in [`registry/packages.json`](registry/packages.json).
 - Custom C/C++ recipes (only when `source.kind == "c-recipe"`) live in [`scripts/build-c-wasi.sh`](scripts/build-c-wasi.sh).
+- Rust GUI applications (`source.kind == "byson-gui"`: `repo`, `ref` as a full commit, optional `dir` and `args`) are built unmodified by [`scripts/build-byson-gui.sh`](scripts/build-byson-gui.sh). The GUI layer it uses is private: never print, cache or upload it. Try a new application with `release_tag=none` first.
 - Official upstream WASI fetchers (when `source.kind == "official-wasi"`) live in [`scripts/fetch-official-wasm.sh`](scripts/fetch-official-wasm.sh).
 
 ## 2. Universal `wasm32` — NO OS × CPU Matrices

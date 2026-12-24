@@ -9,7 +9,7 @@ on:
         default: "changed"
         type: string
       release_tag:
-        description: "GitHub Release tag to merge & publish into"
+        description: "GitHub Release tag to merge & publish into, or 'none' to only keep the run's artifacts"
         required: true
         default: "aot-v1"
         type: string
@@ -81,6 +81,8 @@ jobs:
     if: needs.plan.outputs.count != '0'
     runs-on: ubuntu-latest
     continue-on-error: true
+    permissions:
+      contents: read  # this job runs the build scripts of other people's code
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -98,8 +100,24 @@ jobs:
         with:
           version: "4.0.4"
 
+      # Private: the key is removed again before any code of the application runs. Never cache or upload this folder.
+      - name: Fetch Byson's GUI layer
+        if: matrix.source.kind == 'byson-gui'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ secrets.BYSON_LAYER_REPO }}
+          ref: ${{ secrets.BYSON_LAYER_REF }}
+          ssh-key: ${{ secrets.BYSON_LAYER_KEY }}
+          persist-credentials: false
+          sparse-checkout: shell/gui
+          path: byson
+
       - name: Build ${{ matrix.name }} (${{ matrix.source.kind }})
         env:
+          SRC_REPO: ${{ matrix.source.repo }}
+          SRC_REF: ${{ matrix.source.ref }}
+          SRC_DIR: ${{ matrix.source.dir }}
+          SRC_ARGS: ${{ matrix.source.args }}
           RUSTFLAGS: "-C target-feature=+simd128 -C opt-level=3 -C strip=symbols"
         run: |
           set -euo pipefail
@@ -157,6 +175,9 @@ jobs:
               cp /tmp/wb-out/app.js "${{ github.workspace }}/out.js"
               JS_OUT="${{ github.workspace }}/out.js"
               ;;
+            byson-gui)
+              bash scripts/build-byson-gui.sh byson/shell/gui "${{ github.workspace }}/out.wasm"
+              ;;
             official-wasi)
               bash scripts/fetch-official-wasm.sh "${{ matrix.source.tool }}" "${{ github.workspace }}/out.wasm"
               ;;
@@ -198,7 +219,7 @@ jobs:
   publish:
     name: "Merge & Publish to ${{ inputs.release_tag || 'aot-v1' }}"
     needs: [plan, build]
-    if: always() && needs.plan.outputs.count != '0'
+    if: always() && needs.plan.outputs.count != '0' && inputs.release_tag != 'none'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
