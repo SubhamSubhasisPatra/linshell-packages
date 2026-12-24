@@ -617,6 +617,35 @@
       }
     },
     {
+      "name": "halloy",
+      "version": "2026.12.23",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "GPL-3.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "halloy"
+      ],
+      "summary": "Halloy IRC client (Rust, iced), built unmodified for Byson",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/squidowl/halloy",
+        "ref": "292529069f6130a4188d8689b91d7c867da4f5b6",
+        "dir": ".",
+        "args": ""
+      }
+    },
+    {
       "name": "hcl2json",
       "version": "0.6.5",
       "abi": "wasip1",
@@ -1166,6 +1195,35 @@
       }
     },
     {
+      "name": "rust-view",
+      "version": "2026.12.23",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "rust-view"
+      ],
+      "summary": "Rust View image viewer (Rust, egui), built unmodified for Byson",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/raam989/rust-view",
+        "ref": "8c0f08be0073a0f347f7a8b7701f741c0855c334",
+        "dir": ".",
+        "args": ""
+      }
+    },
+    {
       "name": "sd",
       "version": "1.0.0",
       "abi": "wasip1",
@@ -1286,6 +1344,35 @@
       "source": {
         "kind": "c-recipe",
         "recipe": "sqlite3"
+      }
+    },
+    {
+      "name": "squirreldisk",
+      "version": "2026.12.16",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "AGPL-3.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "squirreldisk"
+      ],
+      "summary": "SquirrelDisk disk usage analyzer (Rust, egui), built unmodified for Byson",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/adileo/squirreldisk",
+        "ref": "1f13a1487d90df8572a543507533a788207b2e5c",
+        "dir": ".",
+        "args": ""
       }
     },
     {
