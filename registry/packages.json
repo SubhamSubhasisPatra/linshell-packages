@@ -1005,12 +1005,11 @@
     },
     {
       "name": "photocraft",
-      "version": "2026.12.23",
+      "version": "2026.12.24",
       "abi": "wasip1-byson",
       "cli_runnable": true,
       "category": "gui",
       "toolchain": "rust-byson-gui",
-      "license": "Apache-2.0",
       "capabilities": [
         "fs",
         "simd128",
@@ -1020,16 +1019,17 @@
       ],
       "build_deps": [],
       "runtime_deps": [],
+      "license": "Apache-2.0",
       "links": [
         "photocraft"
       ],
-      "summary": "Photocraft image editor (Rust, egui), built unmodified for Byson",
+      "summary": "Image editor of the Craft family",
       "source": {
         "kind": "byson-gui",
         "repo": "https://github.com/storytold/photocraft",
         "ref": "f1707fe6d3c058b392aa10fcef045ddaaa404780",
         "dir": "apps/photocraft",
-        "args": ""
+        "args": "--keep-going"
       }
     },
     {
