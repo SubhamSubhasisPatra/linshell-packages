@@ -22,10 +22,14 @@ rustup toolchain install "$RUST" --profile minimal --component rust-src --target
 if [ "$SRC_REPO" = layer ]; then  # the layer's own test programs
   cp -R "$LAYER/." "$W/src/"
 else
-  git -C "$W/src" init -q
+  format=sha1; [ "${#SRC_REF}" != 64 ] || format=sha256
+  git -C "$W/src" init -q --object-format="$format"
   git -C "$W/src" fetch -q --depth 1 "$SRC_REPO" "$SRC_REF"
   git -C "$W/src" checkout -q FETCH_HEAD
   git -C "$W/src" submodule update -q --init --recursive --depth 1
+  # some generate a part of their sources, or expect another repository next to their own
+  if [ -x "$W/src/scripts/vendor-gpui.sh" ]; then (cd "$W/src" && scripts/vendor-gpui.sh >/dev/null); fi
+  if [ "${SRC_REPO##*/}" = plonk ]; then git clone -q --depth 1 https://github.com/ppmpreetham/pharynx "$W/pharynx"; fi
 fi
 
 # RUSTFLAGS would replace the flags the layer sets itself, so these are added to them.

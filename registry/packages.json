@@ -1462,7 +1462,7 @@
       "cli_runnable": true,
       "category": "gui",
       "toolchain": "rust-byson-gui",
-      "license": "NOASSERTION",
+      "license": "MIT OR Apache-2.0",
       "capabilities": [
         "fs",
         "simd128",
@@ -4054,7 +4054,7 @@
       ],
       "build_deps": [],
       "runtime_deps": [],
-      "license": "NOASSERTION",
+      "license": "Apache-2.0",
       "links": [
         "velotype"
       ],
@@ -4322,6 +4322,267 @@
         "kind": "rust",
         "crate": "zoxide",
         "extra_flags": ""
+      }
+    },
+    {
+      "name": "cadcraft",
+      "version": "2026.12.24",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "MIT OR Apache-2.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "cadcraft"
+      ],
+      "summary": "CadCraft drawing program (Rust, egui), built unmodified for Byson",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/cadcraft",
+        "ref": "0d22cccb54b062750b6aadc1501c373181360509",
+        "dir": "apps/cadcraft",
+        "args": "--keep-going"
+      }
+    },
+    {
+      "name": "byson-test-crates",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "license": "NOASSERTION",
+      "links": [
+        "byson-test-crates"
+      ],
+      "summary": "Test program of the Byson GUI layer",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "layer",
+        "ref": "-",
+        "dir": "examples/crates",
+        "args": ""
+      }
+    },
+    {
+      "name": "gridcraft",
+      "version": "2026.12.24",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "gridcraft"
+      ],
+      "summary": "GridCraft spreadsheet (Rust, egui), built unmodified for Byson",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/gridcraft",
+        "ref": "75bd528a468fd42a1ad2855fd82a1d691c35bcec",
+        "dir": "apps/gridcraft",
+        "args": "--keep-going"
+      }
+    },
+    {
+      "name": "deckcraft",
+      "version": "2026.12.24",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "deckcraft"
+      ],
+      "summary": "DeckCraft presentations (Rust, egui), built unmodified for Byson",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/deckcraft",
+        "ref": "d188f9f875820488b7f6bf67b1f32e23b11fd184",
+        "dir": "apps/deckcraft",
+        "args": "--keep-going"
+      }
+    },
+    {
+      "name": "filmcraft",
+      "version": "2026.12.24",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "filmcraft"
+      ],
+      "summary": "FilmCraft video editor (Rust, egui), built unmodified for Byson",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/filmcraft",
+        "ref": "5a1dcee991cd920338c7fa9eb81d4581a9d2da61",
+        "dir": "apps/filmcraft",
+        "args": "--keep-going"
+      }
+    },
+    {
+      "name": "texturecraft",
+      "version": "2026.12.24",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "texturecraft"
+      ],
+      "summary": "TextureCraft 3D texture painting (Rust, egui), built unmodified for Byson",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/texturecraft",
+        "ref": "a05b554834badcc130d277a89924712728eb3d25",
+        "dir": "apps/texturecraft",
+        "args": "--keep-going"
+      }
+    },
+    {
+      "name": "clipx",
+      "version": "2026.12.24",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "clipx"
+      ],
+      "summary": "ClipX media download manager (Rust, GPUI), built unmodified for Byson",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/vegecederi/ClipX",
+        "ref": "469486eafe09c6db5dacd05f7c06d63168240782",
+        "dir": "crates/clipx-app",
+        "args": "--keep-going"
+      }
+    },
+    {
+      "name": "rustify",
+      "version": "2026.12.24",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "rustify"
+      ],
+      "summary": "Rustify, ports code to Rust with an AI of your own (Rust, GPUI), built unmodified for Byson",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/erkamyaman/rustify",
+        "ref": "9c1ae03fccea6cc1a25e7a6b837693a55e02b6f3",
+        "dir": ".",
+        "args": "--keep-going"
+      }
+    },
+    {
+      "name": "rustbird",
+      "version": "2026.12.24",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "MPL-2.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "rustbird"
+      ],
+      "summary": "Rustbird mail client (Rust), built unmodified for Byson",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/PycKamil/rustbird",
+        "ref": "f7b6e4bf4953682197fe65ddc5f697ebb2e6a18a",
+        "dir": "crates/rustbird-gui",
+        "args": "--keep-going"
       }
     }
   ]
