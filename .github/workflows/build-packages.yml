@@ -13,6 +13,11 @@ on:
         required: true
         default: "aot-v1"
         type: string
+      layer_ref:
+        description: "Branch of the GUI layer for byson-gui builds (empty: the usual one)"
+        required: false
+        default: ""
+        type: string
   push:
     tags:
       - "build-*"
@@ -106,7 +111,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: ${{ secrets.BYSON_LAYER_REPO }}
-          ref: ${{ secrets.BYSON_LAYER_REF }}
+          ref: ${{ inputs.layer_ref || secrets.BYSON_LAYER_REF }}
           ssh-key: ${{ secrets.BYSON_LAYER_KEY }}
           persist-credentials: false
           sparse-checkout: shell/gui
