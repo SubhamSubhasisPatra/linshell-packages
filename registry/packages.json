@@ -216,6 +216,35 @@
       }
     },
     {
+      "name": "byson-test-background",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "license": "NOASSERTION",
+      "links": [
+        "byson-test-background"
+      ],
+      "summary": "Test program of the Byson GUI layer",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "layer",
+        "ref": "-",
+        "dir": "examples/background",
+        "args": ""
+      }
+    },
+    {
       "name": "byson-test-input",
       "version": "1",
       "abi": "wasip1-byson",
