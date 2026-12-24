@@ -213,6 +213,35 @@
       }
     },
     {
+      "name": "cavaria",
+      "version": "2026.12.24",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "cavaria"
+      ],
+      "summary": "Cavaria, a 2D mining and colony game (Rust, winit + wgpu), built unmodified for Byson",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/svviitzerland/Cavaria",
+        "ref": "a1128d05aabeb2f380992a410b10ce1d33f4dffd",
+        "dir": ".",
+        "args": ""
+      }
+    },
+    {
       "name": "choose",
       "version": "1.3.6",
       "abi": "wasip1",
@@ -286,6 +315,35 @@
         "kind": "rust",
         "crate": "comrak",
         "extra_flags": ""
+      }
+    },
+    {
+      "name": "cozy-nook",
+      "version": "2026.12.23",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "AGPL-3.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "cozy-nook"
+      ],
+      "summary": "Cozy Nook home planner (Rust, Bevy), built unmodified for Byson",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/giodec2/Cozy-Nook",
+        "ref": "5604ac184985ed5e77936b83841867a785018909",
+        "dir": ".",
+        "args": ""
       }
     },
     {
@@ -1076,6 +1134,35 @@
       "source": {
         "kind": "official-wasi",
         "tool": "ruby"
+      }
+    },
+    {
+      "name": "ruffle",
+      "version": "2026.12.24",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "ruffle"
+      ],
+      "summary": "Ruffle Flash player (Rust, egui + wgpu), built unmodified for Byson",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/ruffle-rs/ruffle",
+        "ref": "a2040c9aea45a91f73cfef708bf5f8a9b74446a4",
+        "dir": "desktop",
+        "args": ""
       }
     },
     {
