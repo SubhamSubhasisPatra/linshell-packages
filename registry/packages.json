@@ -84,6 +84,35 @@
       }
     },
     {
+      "name": "anything",
+      "version": "2026.12.24",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "GPL-3.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "anything"
+      ],
+      "summary": "Anything file search and disk usage (Rust, egui), built unmodified for Byson",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/HrshD1eux/anything",
+        "ref": "84d8835d3e4d9518d2c7688826c3f9dc08a5472d",
+        "dir": "crates/anything-ui",
+        "args": ""
+      }
+    },
+    {
       "name": "b3sum",
       "version": "1.5.5",
       "abi": "wasip1",
@@ -1399,6 +1428,35 @@
       }
     },
     {
+      "name": "topicbench",
+      "version": "2026.12.07",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "topicbench"
+      ],
+      "summary": "TopicBench MQTT monitor (Rust, egui), built unmodified for Byson",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/unipsycho/topicbench",
+        "ref": "be5e17f6297376b21bbbf844cf2621cb6014321a",
+        "dir": ".",
+        "args": ""
+      }
+    },
+    {
       "name": "typos",
       "version": "1.30.0",
       "abi": "wasip1",
@@ -1619,6 +1677,35 @@
         "repo": "https://github.com/mikefarah/yq.git",
         "ref": "v4.45.1",
         "pkg": "."
+      }
+    },
+    {
+      "name": "yuicut",
+      "version": "2026.12.23",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "GPL-3.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "yuicut"
+      ],
+      "summary": "YuiCut video editor (Rust, egui), built unmodified for Byson",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/Yuuiichi/YuiCut",
+        "ref": "f2a505732dce4f31515ab5be77e10e1cf2bb16d5",
+        "dir": "crates/app",
+        "args": ""
       }
     },
     {

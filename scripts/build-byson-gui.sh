@@ -19,10 +19,14 @@ echo "$SYSROOT_SHA  $W/sys.tar.gz" | sha256sum -c -
 tar xzOf "$W/sys.tar.gz" llvm-sysroot.tar.gz | tar xzf - -C "$W/sys"
 rustup toolchain install "$RUST" --profile minimal --target "$TARGET" >/dev/null 2>&1
 
-git -C "$W/src" init -q
-git -C "$W/src" fetch -q --depth 1 "$SRC_REPO" "$SRC_REF"
-git -C "$W/src" checkout -q FETCH_HEAD
-git -C "$W/src" submodule update -q --init --recursive --depth 1
+if [ "$SRC_REPO" = layer ]; then  # the layer's own test programs
+  cp -R "$LAYER/." "$W/src/"
+else
+  git -C "$W/src" init -q
+  git -C "$W/src" fetch -q --depth 1 "$SRC_REPO" "$SRC_REF"
+  git -C "$W/src" checkout -q FETCH_HEAD
+  git -C "$W/src" submodule update -q --init --recursive --depth 1
+fi
 
 # RUSTFLAGS would replace the flags the layer sets itself, so these are added to them.
 unset RUSTFLAGS
