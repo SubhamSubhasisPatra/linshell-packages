@@ -1611,6 +1611,35 @@
       }
     },
     {
+      "name": "wordcraft",
+      "version": "2026.12.24",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "license": "Apache-2.0",
+      "links": [
+        "wordcraft"
+      ],
+      "summary": "Word processor of the Craft family",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/wordcraft",
+        "ref": "cc361f1825659979feaedb2978f3d60250289a76",
+        "dir": "apps/wordcraft",
+        "args": "--keep-going"
+      }
+    },
+    {
       "name": "wren",
       "version": "0.4.0",
       "abi": "wasip1",
