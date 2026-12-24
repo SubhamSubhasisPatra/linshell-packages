@@ -658,6 +658,35 @@
       }
     },
     {
+      "name": "folderfox",
+      "version": "2026.12.24",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "license": "MIT",
+      "links": [
+        "folderfox"
+      ],
+      "summary": "File manager with two panes, previews and Git",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/kitsuneorg/folderfox",
+        "ref": "d0554eaa2692efdf32066550a644d4fcc1c513a1",
+        "dir": ".",
+        "args": "--keep-going"
+      }
+    },
+    {
       "name": "gofumpt",
       "version": "0.7.0",
       "abi": "wasip1",
