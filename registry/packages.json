@@ -971,7 +971,7 @@
         "repo": "https://github.com/storytold/photocraft",
         "ref": "f1707fe6d3c058b392aa10fcef045ddaaa404780",
         "dir": "apps/photocraft",
-        "args": ""
+        "args": "--keep-going"
       }
     },
     {
