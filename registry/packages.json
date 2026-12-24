@@ -1874,6 +1874,35 @@
         "dir": "examples/crates",
         "args": ""
       }
+    },
+    {
+      "name": "cadcraft",
+      "version": "2026.12.24",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "MIT OR Apache-2.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "cadcraft"
+      ],
+      "summary": "CadCraft drawing program (Rust, egui), built unmodified for Byson",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/cadcraft",
+        "ref": "0d22cccb54b062750b6aadc1501c373181360509",
+        "dir": "apps/cadcraft",
+        "args": "--keep-going"
+      }
     }
   ]
 }
