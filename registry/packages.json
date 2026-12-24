@@ -1961,6 +1961,2281 @@
         "crate": "zoxide",
         "extra_flags": ""
       }
+    },
+    {
+      "name": "survey-alacritty",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-alacritty"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/alacritty/alacritty",
+        "ref": "407c3980a89f5e938d0bc3facfa2222fe0af2a79",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-anicraft",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-anicraft"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/anicraft",
+        "ref": "b7c4984d8405c4acc3a69d625372a918288a9334",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-anora",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-anora"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/skidium/Anora",
+        "ref": "2b2baa937adc047faec0f7ca66a3f138a0110f8d",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-anything",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-anything"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/HrshD1eux/anything",
+        "ref": "84d8835d3e4d9518d2c7688826c3f9dc08a5472d",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-argus",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-argus"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/Ray-lea/Argus",
+        "ref": "214d10cf08586d63051ca07678e06bd9f8fe63e9",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-athas",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-athas"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/athasdev/athas",
+        "ref": "31bb4a29e2394c2563f237e5d36e41e6611c45bc",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-battery-pack-estimator",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-battery-pack-estimator"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/boyanpp-sudo/battery-pack-estimator",
+        "ref": "08c180f5ece669be81554a6cb7973c14d40c498d",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-bolttorrent",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-bolttorrent"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/Piwqust/BoltTorrent",
+        "ref": "c16c84e081b690524f19afc2bae9b3ca0aa0d361",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-cadcraft",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-cadcraft"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/cadcraft",
+        "ref": "0d22cccb54b062750b6aadc1501c373181360509",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-cavaria",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-cavaria"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/svviitzerland/Cavaria",
+        "ref": "a1128d05aabeb2f380992a410b10ce1d33f4dffd",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-chipmunk",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-chipmunk"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/esrlabs/chipmunk",
+        "ref": "9250b3d10933f2a00092347f8d57fe304e26b7c3",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-clipx",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-clipx"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/vegecederi/ClipX",
+        "ref": "469486eafe09c6db5dacd05f7c06d63168240782",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-cozy-nook",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-cozy-nook"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/giodec2/Cozy-Nook",
+        "ref": "5604ac184985ed5e77936b83841867a785018909",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-craft-anything",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-craft-anything"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/craft-anything",
+        "ref": "a19c1194fe687abac672786721a37cda01d45ca4",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-craft-launcher",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-craft-launcher"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/craft-launcher",
+        "ref": "ad0fd3af2cdcb5bc43b56deb27ff66ec17d57147",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-cresoedit",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-cresoedit"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/cresohq/cresoedit",
+        "ref": "18b43d0d3aaac24f4d62e8e820a28dd18013645f",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-dbdelve",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-dbdelve"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/ShayanAbbas1/dbdelve",
+        "ref": "f1194fd9cf8ed6f57056a327878a80a3413c3374",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-dbflux",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-dbflux"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/0xErwin1/dbflux",
+        "ref": "a0951bba760091968935e5ec94a23f7821b7c794",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-deckcraft",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-deckcraft"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/deckcraft",
+        "ref": "d188f9f875820488b7f6bf67b1f32e23b11fd184",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-deepl-rust",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-deepl-rust"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/Piwqust/deepl-rust",
+        "ref": "977a994913c84af6b9184be168a30037374ebb95",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-designcraft",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-designcraft"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/designcraft",
+        "ref": "ccbf05b31021b9dcc8bb98e069ea01e9041bd825",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-dori",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-dori"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/triadwoozie/douri",
+        "ref": "5c61d0024ecb953d886f4c1635a5860ae2462f3d",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-effectcraft",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-effectcraft"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/effectcraft",
+        "ref": "dfa38e9280a9ca421931f1f651d6f3b1c2763ef2",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-ferris-idea",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-ferris-idea"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/DamienDrash/ferris-idea",
+        "ref": "be5f8e0f98c82c58ad82b465ddba96cac331bcc8",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-figcraft",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-figcraft"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/figcraft",
+        "ref": "ee4ddeba452d1325578c4a249b31f4c650211bf6",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-filmcraft",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-filmcraft"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/filmcraft",
+        "ref": "5a1dcee991cd920338c7fa9eb81d4581a9d2da61",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-flectar-mail",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-flectar-mail"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/flectar/mail",
+        "ref": "de4fb265e7506cd44afd3f04d495c73f2bba672e",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-fluxdown",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-fluxdown"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/zerx-lab/FluxDown",
+        "ref": "471ae250f8d8b3e88213b57d5631d427e5376888",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-folderfox",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-folderfox"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/kitsuneorg/folderfox",
+        "ref": "a0b8172895fd9442b9cc0f2be0b2d13ce89a5894",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-fontcraft",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-fontcraft"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/fontcraft",
+        "ref": "8822ac9193546d5f3c16bc82ccfeb44487592759",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-gopher64",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-gopher64"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/gopher64/gopher64",
+        "ref": "922368c71c05f7df145b3168c6f6c071b99d8cd5",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-gridcraft",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-gridcraft"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/gridcraft",
+        "ref": "75bd528a468fd42a1ad2855fd82a1d691c35bcec",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-halloy",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-halloy"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/squidowl/halloy",
+        "ref": "292529069f6130a4188d8689b91d7c867da4f5b6",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-heronite",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-heronite"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/RafaelGoulartB/Heronite",
+        "ref": "0404af6269e11ea9e7ead5e3f52fc2192e58f0db",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-horizon",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-horizon"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/horizon-rust/horizon",
+        "ref": "23f0a20629692a6792e9888ddd54365dddf8aead",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-inlyne",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-inlyne"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/Inlyne-Project/inlyne",
+        "ref": "64154732531744a0cad1e97d0920c64da8004a27",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-lightcraft",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-lightcraft"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/lightcraft",
+        "ref": "4598831402be75496b99fe1525661db741660fab",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-liquify",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-liquify"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/Abbas-AG/liquify",
+        "ref": "5c49c360bc18c44128afe72b387430a08272ce6b",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-lockdot",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-lockdot"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/saikatnjm/Lockdot",
+        "ref": "e2dd57580d134da928091d39e219d754b2412f10",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-ludusavi",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-ludusavi"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/mtkennerly/ludusavi",
+        "ref": "e3e399c0246d7cb971a5377fe14bb1cedbad3098",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-maia",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-maia"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/yappologistic/Maia",
+        "ref": "b8ba7ebb8a35a074fdc7b45bf3818bc0726acdfb",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-martypc",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-martypc"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/dbalsom/martypc",
+        "ref": "05c0d088e84ad6bbfac9b3f0d051e7eadefd9f44",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-materialcraft",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-materialcraft"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/materialcraft",
+        "ref": "0fdb194ed159209a980e29fe563b34874ba871f3",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-media-donkey",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-media-donkey"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/Spikesme/media_donkey",
+        "ref": "b111a0c5a24013479a8a08fb79f33cc092077982",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-mezzotint",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-mezzotint"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/TerrorSquad/mezzotint",
+        "ref": "fd5efb0495156884d86f9aa65edc1d49a82998fb",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-neovide",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-neovide"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/neovide/neovide",
+        "ref": "e91965a4a9de92a3e95eb776b191ef9cccb071b4",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-nmrs-gui",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-nmrs-gui"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/freedesktop-rs/nmrs-gui",
+        "ref": "e46f9ea2d51c27ddebfd86996be0c72409589d15",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-noir-player",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-noir-player"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/Abdullah-Masood-05/noir-music-player-desktop",
+        "ref": "8112736e84a8b657d55dc3aeab159f95a6894f9b",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-noura",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-noura"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/lobbystack/noura",
+        "ref": "583cd8e67afd2f8bb62b7065282c1fce0ef56364",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-oculante",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-oculante"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/woelper/oculante",
+        "ref": "668c83d94230a92b244b56e9d0f8628950350fd2",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-oxideterm",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-oxideterm"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/AnalyseDeCircuit/oxideterm",
+        "ref": "5d68beaeeaf80a6cb489cab299d589bac8b36855",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-pathfinder",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-pathfinder"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/bariskisir/pathfinder",
+        "ref": "8d757e4e629296aee8378dea1c6f8c5148da3363",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-pdfcraft",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-pdfcraft"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/pdfcraft",
+        "ref": "63e484838dbfcf5af5aee11b5d12344f4d859684",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-photocraft",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-photocraft"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/photocraft",
+        "ref": "f1707fe6d3c058b392aa10fcef045ddaaa404780",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-pingnoo-renew",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-pingnoo-renew"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/reverseloop-dev/rust-pingnoo-renew",
+        "ref": "01353d43327432d33706a9b391a0f3c2090fdc23",
+        "dir": "rust",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-plonk",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-plonk"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/ppmpreetham/plonk",
+        "ref": "eb2ad574e3d6a53e6a99416048641a5168b9d585",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-plutarchpages",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-plutarchpages"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/yungSNAT/PlutarchPages",
+        "ref": "98b90bbecae2fc0900af66e26cebe864ea2c59c4",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-prism-launcher-rust",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-prism-launcher-rust"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/Visagan2007/PrismLauncher-Rust",
+        "ref": "c1208a095329c75bb5bdcbb443ce3c53b7033556",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-rclash",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-rclash"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/2716190547/Rclash",
+        "ref": "f1e9220aad4a7a01f537390483e6e904f21f082f",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-retroly",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-retroly"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/yizjak/retroly",
+        "ref": "a590594612b0ac13e27b5b06b6dde0dd76d99503",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-rox",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-rox"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/zealsprince/rox",
+        "ref": "7d587cc56a9c25fa72b2e4c67abc0752308ea6ad",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-ruffle",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-ruffle"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/ruffle-rs/ruffle",
+        "ref": "a2040c9aea45a91f73cfef708bf5f8a9b74446a4",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-runner",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-runner"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/yicheng47/runner",
+        "ref": "740dac4593576ab9be5f9e250e4a446c1ea5be77",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-rust-view",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-rust-view"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/raam989/rust-view",
+        "ref": "8c0f08be0073a0f347f7a8b7701f741c0855c334",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-rustbird",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-rustbird"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/PycKamil/rustbird",
+        "ref": "f7b6e4bf4953682197fe65ddc5f697ebb2e6a18a",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-rustdlna",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-rustdlna"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/omwardhanM/RustDLNA",
+        "ref": "30f08e437dfc57fb25320c3c478750264682478024e54da2c57498b97e882f75",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-rustex",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-rustex"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/borhanrahi/rustex",
+        "ref": "331ad0c4ad9352e6338ced419fa87359bff949f0",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-rustify",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-rustify"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/erkamyaman/rustify",
+        "ref": "9c1ae03fccea6cc1a25e7a6b837693a55e02b6f3",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-rusty-teams",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-rusty-teams"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/danieldaeschle/rusty-teams",
+        "ref": "24301439ba43259e67005ab070b0584aa23c7a7c",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-rustyfiles",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-rustyfiles"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/gelenmedya/rustyfiles",
+        "ref": "b7372f630a46fa4335c4a0a73269862591a70566",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-senzo",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-senzo"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/Sensei002/senzo",
+        "ref": "bb582f63a7552305e0880f488d49c79c47e567e7",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-sniffnet",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-sniffnet"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/GyulyVGC/sniffnet",
+        "ref": "4b57a71586c60cf780ead00b9f87e42ef1f6e6e1",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-solidcraft",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-solidcraft"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/tangency-labs/solidcraft",
+        "ref": "b294063f26b7ab30f7e0ca9e6365f7a8d9397359",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-sonavelt",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-sonavelt"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/Agapenordev/sonavelt",
+        "ref": "a10b19d7d806adf0cd31f7ceab759434c881fcdd",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-sonora",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-sonora"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/sonorahq/sonora",
+        "ref": "b614c80743a9de2c08386abe15a0c9afea7893e8",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-soundcraft",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-soundcraft"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/soundcraft",
+        "ref": "a67af754c0e0995bfda7db94029603e829893d75",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-spotifast",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-spotifast"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/crmne/spotifast",
+        "ref": "ba128427d63190434dcaa53534c94767d059f5e0",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-squirreldisk",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-squirreldisk"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/adileo/squirreldisk",
+        "ref": "1f13a1487d90df8572a543507533a788207b2e5c",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-stremflix-rs",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-stremflix-rs"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/theoneand33/stremflix-rs",
+        "ref": "521c238a4aaafddf20b50825dc35c63b92bffe9d",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-texturecraft",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-texturecraft"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/texturecraft",
+        "ref": "a05b554834badcc130d277a89924712728eb3d25",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-topicbench",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-topicbench"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/unipsycho/topicbench",
+        "ref": "be5e17f6297376b21bbbf844cf2621cb6014321a",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-valor",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-valor"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/harsheye/valor",
+        "ref": "81f7a37af406e4d77c68df1ba33d5d866922eee8",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-vectorcraft",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-vectorcraft"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/vectorcraft",
+        "ref": "a12ab85c05c863a093fd5d123ced00d52bffaa21",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-velotype",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-velotype"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/manyougz/velotype",
+        "ref": "07a24a9b5b953539dede8e61a1f7d9d0adbba590",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-warp",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-warp"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/warpdotdev/warp",
+        "ref": "8d8c6aaa2055b581cbfde79a76819257913f072a",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-wordcraft",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-wordcraft"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/storytold/wordcraft",
+        "ref": "67d6420fea0deb81ba09d67f13cee8815a79a333",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-yapfast",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-yapfast"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/yapfast/yapfast",
+        "ref": "99ef0a2e8a90ca771be76bfff89fed982da11fdc",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-yuicut",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-yuicut"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/Yuuiichi/YuiCut",
+        "ref": "f2a505732dce4f31515ab5be77e10e1cf2bb16d5",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-zapfast",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-zapfast"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/crmne/zapfast",
+        "ref": "a9992c0363156f2b07de5bf7ff0e125dd617f9b5",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-zed",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-zed"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/zed-industries/zed",
+        "ref": "61d40031a8a0ff4e5ed3cdecdcdc406c4a4336c5",
+        "dir": ".",
+        "args": "SURVEY"
+      }
+    },
+    {
+      "name": "survey-zeus",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "survey-zeus"
+      ],
+      "summary": "Survey: which libraries of this program do not build yet",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/ItIsNotKeshav/Zeus",
+        "ref": "c0d4ba0e4c1df3be065d96398116e7a60901133a",
+        "dir": ".",
+        "args": "SURVEY"
+      }
     }
   ]
 }

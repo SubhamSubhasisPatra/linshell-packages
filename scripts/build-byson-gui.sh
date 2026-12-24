@@ -35,6 +35,13 @@ export BYSON_SYSROOT="$W/sys/usr/share/wasi-sysroot"
 flags="target.$TARGET.rustflags=[\"-Ctarget-feature=+simd128\",\"-Cstrip=symbols\"]"
 start=$SECONDS
 rc=0
+if [ "${SRC_ARGS:-}" = SURVEY ]; then  # only check, and say for every library what is wrong with it
+  BYSON_SURVEY=1 python3 "$LAYER/byson-gui.py" build "$W/src/${SRC_DIR:-.}" -- --config "$flags" >/dev/null 2>"$W/log" || rc=$?
+  grep -E '^SURVEY |^error: failed to run custom build|^byson-gui: |^error: (failed to|no matching|package|could not find|failed)' "$W/log" | sed "s#$W/##g" | cut -c1-60000 || true
+  grep -A40 'failed to run custom build' "$W/log" | grep -vE '^\s*(cargo:|Compiling|Checking|[0-9]+ \|)' | grep -iE 'error|panicked|not found|unsupported|No such' | sed "s#$W/##g" | sort -u | cut -c1-240 | head -25 | sed 's/^/BUILD /' || true
+  echo "surveyed in $((SECONDS - start)) s, exit code $rc"
+  exit 1
+fi
 # shellcheck disable=SC2086  # SRC_ARGS is a list of words
 python3 "$LAYER/byson-gui.py" build "$W/src/${SRC_DIR:-.}" -- --release --config "$flags" ${SRC_ARGS:-} >"$W/built" 2>"$W/log" || rc=$?
 grep -vE 'lints.rust|unexpected_cfgs|^\s*$|^\s*([0-9]+|\.\.\.)?\s*[|=]|^(warning|\s*-->)|^\s*(Compiling|Downloaded|Downloading) ' "$W/log" | cut -c1-400 | tail -n 150 || true
