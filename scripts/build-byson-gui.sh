@@ -37,7 +37,7 @@ start=$SECONDS
 rc=0
 # shellcheck disable=SC2086  # SRC_ARGS is a list of words
 python3 "$LAYER/byson-gui.py" build "$W/src/${SRC_DIR:-.}" -- --release --config "$flags" ${SRC_ARGS:-} >"$W/built" 2>"$W/log" || rc=$?
-grep -vE '^\s*([0-9]+|\.\.\.)?\s*[|=]|^(warning|\s*-->)|^\s*(Compiling|Downloaded|Downloading) ' "$W/log" | cut -c1-400 | tail -n 150 || true
+grep -vE 'lints.rust|unexpected_cfgs|^\s*$|^\s*([0-9]+|\.\.\.)?\s*[|=]|^(warning|\s*-->)|^\s*(Compiling|Downloaded|Downloading) ' "$W/log" | cut -c1-400 | tail -n 150 || true
 echo "crates compiled: $(grep -c '^ *Compiling' "$W/log" || true), seconds: $((SECONDS - start)), exit code: $rc"
 [ "$rc" = 0 ] || exit "$rc"
 cat "$W/built"
