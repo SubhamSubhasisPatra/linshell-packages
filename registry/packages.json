@@ -1673,7 +1673,7 @@
         "repo": "https://github.com/manyougz/velotype",
         "ref": "07a24a9b5b953539dede8e61a1f7d9d0adbba590",
         "dir": ".",
-        "args": "--keep-going"
+        "args": ""
       }
     },
     {
