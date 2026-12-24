@@ -274,6 +274,35 @@
       }
     },
     {
+      "name": "byson-test-gpui",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "license": "NOASSERTION",
+      "links": [
+        "byson-test-gpui"
+      ],
+      "summary": "Test program of the Byson GUI layer",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "layer",
+        "ref": "-",
+        "dir": "examples/gpui",
+        "args": ""
+      }
+    },
+    {
       "name": "byson-test-input",
       "version": "1",
       "abi": "wasip1-byson",
@@ -1126,6 +1155,35 @@
       }
     },
     {
+      "name": "pathfinder",
+      "version": "2026.12.24",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "license": "MIT",
+      "links": [
+        "pathfinder"
+      ],
+      "summary": "Pathfinder Git client (GPUI)",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/bariskisir/pathfinder",
+        "ref": "8d757e4e629296aee8378dea1c6f8c5148da3363",
+        "dir": ".",
+        "args": ""
+      }
+    },
+    {
       "name": "pglite-wasm",
       "version": "0.2.17",
       "abi": "web-wasm",
@@ -1605,361 +1663,6 @@
         "ref": "1f13a1487d90df8572a543507533a788207b2e5c",
         "dir": ".",
         "args": ""
-      }
-    },
-    {
-      "name": "swc-wasm",
-      "version": "1.11.5",
-      "abi": "web-wasm",
-      "cli_runnable": false,
-      "category": "build",
-      "toolchain": "upstream-wasm",
-      "license": "Apache-2.0",
-      "capabilities": [
-        "browser-js-glue"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [
-        "swc-wasm"
-      ],
-      "summary": "SWC Rust-based JavaScript/TypeScript compiler (Wasm)",
-      "source": {
-        "kind": "npm-wasm",
-        "npm": "@swc/wasm-web@1.11.5",
-        "pattern": "wasm_bg.wasm"
-      }
-    },
-    {
-      "name": "topicbench",
-      "version": "2026.12.07",
-      "abi": "wasip1-byson",
-      "cli_runnable": true,
-      "category": "gui",
-      "toolchain": "rust-byson-gui",
-      "license": "Apache-2.0",
-      "capabilities": [
-        "fs",
-        "simd128",
-        "stdio",
-        "threads",
-        "webgpu"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [
-        "topicbench"
-      ],
-      "summary": "TopicBench MQTT monitor (Rust, egui), built unmodified for Byson",
-      "source": {
-        "kind": "byson-gui",
-        "repo": "https://github.com/unipsycho/topicbench",
-        "ref": "be5e17f6297376b21bbbf844cf2621cb6014321a",
-        "dir": ".",
-        "args": ""
-      }
-    },
-    {
-      "name": "typos",
-      "version": "1.30.0",
-      "abi": "wasip1",
-      "cli_runnable": true,
-      "category": "dev",
-      "toolchain": "rust-wasip1-simd128",
-      "license": "MIT OR Apache-2.0",
-      "capabilities": [
-        "fs",
-        "simd128",
-        "stdio"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [
-        "typos"
-      ],
-      "summary": "Blazing-fast source code spell checker (AOT WASI + SIMD)",
-      "source": {
-        "kind": "rust",
-        "crate": "typos-cli",
-        "extra_flags": ""
-      }
-    },
-    {
-      "name": "typst-wasm",
-      "version": "0.5.5",
-      "abi": "web-wasm",
-      "cli_runnable": false,
-      "category": "docs",
-      "toolchain": "upstream-wasm",
-      "license": "Apache-2.0",
-      "capabilities": [
-        "browser-js-glue"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [],
-      "summary": "Typst modern Rust typesetting & PDF/SVG compiler (official WebAssembly)",
-      "source": {
-        "kind": "npm-wasm",
-        "npm": "@myriaddreamin/typst-ts-web-compiler",
-        "pattern": "*.wasm"
-      }
-    },
-    {
-      "name": "wasm-tools",
-      "version": "1.225.0",
-      "abi": "wasip1",
-      "cli_runnable": true,
-      "category": "dev",
-      "toolchain": "rust-wasip1-simd128",
-      "license": "Apache-2.0",
-      "capabilities": [
-        "fs",
-        "simd128",
-        "stdio"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [
-        "wasm-tools"
-      ],
-      "summary": "Bytecode Alliance WebAssembly CLI toolkit (validate/parse/print/strip)",
-      "source": {
-        "kind": "rust",
-        "crate": "wasm-tools",
-        "extra_flags": ""
-      }
-    },
-    {
-      "name": "wit-bindgen",
-      "version": "0.64.1",
-      "abi": "wasip1",
-      "cli_runnable": true,
-      "category": "dev",
-      "toolchain": "rust-wasip1-simd128",
-      "license": "Apache-2.0 OR MIT",
-      "capabilities": [
-        "fs",
-        "simd128",
-        "stdio"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [
-        "wit-bindgen"
-      ],
-      "summary": "Bytecode Alliance WIT Component Model bindings generator (AOT WASI + SIMD)",
-      "source": {
-        "kind": "rust",
-        "crate": "wit-bindgen-cli",
-        "extra_flags": ""
-      }
-    },
-    {
-      "name": "wren",
-      "version": "0.4.0",
-      "abi": "wasip1",
-      "cli_runnable": true,
-      "category": "runtime",
-      "toolchain": "wasi-sdk-25-simd128",
-      "license": "MIT",
-      "capabilities": [
-        "fs",
-        "simd128",
-        "stdio"
-      ],
-      "build_deps": [
-        "wasi-libc"
-      ],
-      "runtime_deps": [],
-      "links": [
-        "wren"
-      ],
-      "summary": "Wren fast class-based scripting VM (AOT WASI + SIMD)",
-      "source": {
-        "kind": "c-recipe",
-        "recipe": "wren"
-      }
-    },
-    {
-      "name": "xxd",
-      "version": "9.1.0",
-      "abi": "wasip1",
-      "cli_runnable": true,
-      "category": "cli",
-      "toolchain": "wasi-sdk-25-simd128",
-      "license": "Vim",
-      "capabilities": [
-        "fs",
-        "simd128",
-        "stdio"
-      ],
-      "build_deps": [
-        "wasi-libc"
-      ],
-      "runtime_deps": [],
-      "links": [
-        "xxd"
-      ],
-      "summary": "Hex dump and reverse hex dump utility (AOT WASI)",
-      "source": {
-        "kind": "c-recipe",
-        "recipe": "xxd"
-      }
-    },
-    {
-      "name": "yamlfmt",
-      "version": "0.16.0",
-      "abi": "wasip1",
-      "cli_runnable": true,
-      "category": "dev",
-      "toolchain": "go-wasip1",
-      "license": "Apache-2.0",
-      "capabilities": [
-        "fs",
-        "stdio"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [
-        "yamlfmt"
-      ],
-      "summary": "Google extensible YAML formatter (AOT WASI)",
-      "source": {
-        "kind": "go",
-        "repo": "https://github.com/google/yamlfmt.git",
-        "ref": "v0.16.0",
-        "pkg": "./cmd/yamlfmt"
-      }
-    },
-    {
-      "name": "yj",
-      "version": "5.1.0",
-      "abi": "wasip1",
-      "cli_runnable": true,
-      "category": "data",
-      "toolchain": "go-wasip1",
-      "license": "Apache-2.0",
-      "capabilities": [
-        "fs",
-        "stdio"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [
-        "yj"
-      ],
-      "summary": "Convert between YAML, TOML, JSON, and HCL (AOT WASI)",
-      "source": {
-        "kind": "go",
-        "repo": "https://github.com/sclevine/yj.git",
-        "ref": "v5.1.0",
-        "pkg": "."
-      }
-    },
-    {
-      "name": "yq",
-      "version": "4.45.1",
-      "abi": "wasip1",
-      "cli_runnable": true,
-      "category": "data",
-      "toolchain": "go-wasip1",
-      "license": "MIT",
-      "capabilities": [
-        "fs",
-        "stdio"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [
-        "yq"
-      ],
-      "summary": "YAML, JSON, XML, CSV and TOML processor (AOT WASI)",
-      "source": {
-        "kind": "go",
-        "repo": "https://github.com/mikefarah/yq.git",
-        "ref": "v4.45.1",
-        "pkg": "."
-      }
-    },
-    {
-      "name": "yuicut",
-      "version": "2026.12.23",
-      "abi": "wasip1-byson",
-      "cli_runnable": true,
-      "category": "gui",
-      "toolchain": "rust-byson-gui",
-      "license": "GPL-3.0",
-      "capabilities": [
-        "fs",
-        "simd128",
-        "stdio",
-        "threads",
-        "webgpu"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [
-        "yuicut"
-      ],
-      "summary": "YuiCut video editor (Rust, egui), built unmodified for Byson",
-      "source": {
-        "kind": "byson-gui",
-        "repo": "https://github.com/Yuuiichi/YuiCut",
-        "ref": "f2a505732dce4f31515ab5be77e10e1cf2bb16d5",
-        "dir": "crates/app",
-        "args": ""
-      }
-    },
-    {
-      "name": "zopfli",
-      "version": "1.0.3",
-      "abi": "wasip1",
-      "cli_runnable": true,
-      "category": "compression",
-      "toolchain": "wasi-sdk-25-simd128",
-      "license": "Apache-2.0",
-      "capabilities": [
-        "fs",
-        "simd128",
-        "stdio"
-      ],
-      "build_deps": [
-        "wasi-libc"
-      ],
-      "runtime_deps": [],
-      "links": [
-        "zopfli"
-      ],
-      "summary": "Google Zopfli ultra-high-ratio gzip/deflate compressor (AOT WASI + SIMD)",
-      "source": {
-        "kind": "c-recipe",
-        "recipe": "zopfli"
-      }
-    },
-    {
-      "name": "zoxide",
-      "version": "0.9.7",
-      "abi": "wasip1",
-      "cli_runnable": true,
-      "category": "cli",
-      "toolchain": "rust-wasip1-simd128",
-      "license": "MIT",
-      "capabilities": [
-        "fs",
-        "simd128",
-        "stdio"
-      ],
-      "build_deps": [],
-      "runtime_deps": [],
-      "links": [
-        "zoxide"
-      ],
-      "summary": "Smarter cd command that learns your habits (AOT WASI + SIMD)",
-      "source": {
-        "kind": "rust",
-        "crate": "zoxide",
-        "extra_flags": ""
       }
     },
     {
@@ -4235,6 +3938,390 @@
         "ref": "c0d4ba0e4c1df3be065d96398116e7a60901133a",
         "dir": ".",
         "args": "SURVEY"
+      }
+    },
+    {
+      "name": "swc-wasm",
+      "version": "1.11.5",
+      "abi": "web-wasm",
+      "cli_runnable": false,
+      "category": "build",
+      "toolchain": "upstream-wasm",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "browser-js-glue"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "swc-wasm"
+      ],
+      "summary": "SWC Rust-based JavaScript/TypeScript compiler (Wasm)",
+      "source": {
+        "kind": "npm-wasm",
+        "npm": "@swc/wasm-web@1.11.5",
+        "pattern": "wasm_bg.wasm"
+      }
+    },
+    {
+      "name": "topicbench",
+      "version": "2026.12.07",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "topicbench"
+      ],
+      "summary": "TopicBench MQTT monitor (Rust, egui), built unmodified for Byson",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/unipsycho/topicbench",
+        "ref": "be5e17f6297376b21bbbf844cf2621cb6014321a",
+        "dir": ".",
+        "args": ""
+      }
+    },
+    {
+      "name": "typos",
+      "version": "1.30.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "dev",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "MIT OR Apache-2.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "typos"
+      ],
+      "summary": "Blazing-fast source code spell checker (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "typos-cli",
+        "extra_flags": ""
+      }
+    },
+    {
+      "name": "typst-wasm",
+      "version": "0.5.5",
+      "abi": "web-wasm",
+      "cli_runnable": false,
+      "category": "docs",
+      "toolchain": "upstream-wasm",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "browser-js-glue"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [],
+      "summary": "Typst modern Rust typesetting & PDF/SVG compiler (official WebAssembly)",
+      "source": {
+        "kind": "npm-wasm",
+        "npm": "@myriaddreamin/typst-ts-web-compiler",
+        "pattern": "*.wasm"
+      }
+    },
+    {
+      "name": "velotype",
+      "version": "2026.10.16",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "license": "NOASSERTION",
+      "links": [
+        "velotype"
+      ],
+      "summary": "Velotype Markdown editor (GPUI)",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/manyougz/velotype",
+        "ref": "07a24a9b5b953539dede8e61a1f7d9d0adbba590",
+        "dir": ".",
+        "args": ""
+      }
+    },
+    {
+      "name": "wasm-tools",
+      "version": "1.225.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "dev",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "wasm-tools"
+      ],
+      "summary": "Bytecode Alliance WebAssembly CLI toolkit (validate/parse/print/strip)",
+      "source": {
+        "kind": "rust",
+        "crate": "wasm-tools",
+        "extra_flags": ""
+      }
+    },
+    {
+      "name": "wit-bindgen",
+      "version": "0.64.1",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "dev",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "Apache-2.0 OR MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "wit-bindgen"
+      ],
+      "summary": "Bytecode Alliance WIT Component Model bindings generator (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "wit-bindgen-cli",
+        "extra_flags": ""
+      }
+    },
+    {
+      "name": "wren",
+      "version": "0.4.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "runtime",
+      "toolchain": "wasi-sdk-25-simd128",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [
+        "wasi-libc"
+      ],
+      "runtime_deps": [],
+      "links": [
+        "wren"
+      ],
+      "summary": "Wren fast class-based scripting VM (AOT WASI + SIMD)",
+      "source": {
+        "kind": "c-recipe",
+        "recipe": "wren"
+      }
+    },
+    {
+      "name": "xxd",
+      "version": "9.1.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "cli",
+      "toolchain": "wasi-sdk-25-simd128",
+      "license": "Vim",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [
+        "wasi-libc"
+      ],
+      "runtime_deps": [],
+      "links": [
+        "xxd"
+      ],
+      "summary": "Hex dump and reverse hex dump utility (AOT WASI)",
+      "source": {
+        "kind": "c-recipe",
+        "recipe": "xxd"
+      }
+    },
+    {
+      "name": "yamlfmt",
+      "version": "0.16.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "dev",
+      "toolchain": "go-wasip1",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "fs",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "yamlfmt"
+      ],
+      "summary": "Google extensible YAML formatter (AOT WASI)",
+      "source": {
+        "kind": "go",
+        "repo": "https://github.com/google/yamlfmt.git",
+        "ref": "v0.16.0",
+        "pkg": "./cmd/yamlfmt"
+      }
+    },
+    {
+      "name": "yj",
+      "version": "5.1.0",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "data",
+      "toolchain": "go-wasip1",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "fs",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "yj"
+      ],
+      "summary": "Convert between YAML, TOML, JSON, and HCL (AOT WASI)",
+      "source": {
+        "kind": "go",
+        "repo": "https://github.com/sclevine/yj.git",
+        "ref": "v5.1.0",
+        "pkg": "."
+      }
+    },
+    {
+      "name": "yq",
+      "version": "4.45.1",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "data",
+      "toolchain": "go-wasip1",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "yq"
+      ],
+      "summary": "YAML, JSON, XML, CSV and TOML processor (AOT WASI)",
+      "source": {
+        "kind": "go",
+        "repo": "https://github.com/mikefarah/yq.git",
+        "ref": "v4.45.1",
+        "pkg": "."
+      }
+    },
+    {
+      "name": "yuicut",
+      "version": "2026.12.23",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "GPL-3.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "yuicut"
+      ],
+      "summary": "YuiCut video editor (Rust, egui), built unmodified for Byson",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/Yuuiichi/YuiCut",
+        "ref": "f2a505732dce4f31515ab5be77e10e1cf2bb16d5",
+        "dir": "crates/app",
+        "args": ""
+      }
+    },
+    {
+      "name": "zopfli",
+      "version": "1.0.3",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "compression",
+      "toolchain": "wasi-sdk-25-simd128",
+      "license": "Apache-2.0",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [
+        "wasi-libc"
+      ],
+      "runtime_deps": [],
+      "links": [
+        "zopfli"
+      ],
+      "summary": "Google Zopfli ultra-high-ratio gzip/deflate compressor (AOT WASI + SIMD)",
+      "source": {
+        "kind": "c-recipe",
+        "recipe": "zopfli"
+      }
+    },
+    {
+      "name": "zoxide",
+      "version": "0.9.7",
+      "abi": "wasip1",
+      "cli_runnable": true,
+      "category": "cli",
+      "toolchain": "rust-wasip1-simd128",
+      "license": "MIT",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "zoxide"
+      ],
+      "summary": "Smarter cd command that learns your habits (AOT WASI + SIMD)",
+      "source": {
+        "kind": "rust",
+        "crate": "zoxide",
+        "extra_flags": ""
       }
     }
   ]
