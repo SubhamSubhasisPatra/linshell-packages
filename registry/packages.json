@@ -216,6 +216,35 @@
       }
     },
     {
+      "name": "byson-test-gpui",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "license": "NOASSERTION",
+      "links": [
+        "byson-test-gpui"
+      ],
+      "summary": "Test program of the Byson GUI layer",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "layer",
+        "ref": "-",
+        "dir": "examples/gpui",
+        "args": ""
+      }
+    },
+    {
       "name": "byson-test-net",
       "version": "1",
       "abi": "wasip1-byson",
@@ -981,6 +1010,35 @@
       }
     },
     {
+      "name": "pathfinder",
+      "version": "2026.12.24",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "license": "MIT",
+      "links": [
+        "pathfinder"
+      ],
+      "summary": "Git client",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/bariskisir/pathfinder",
+        "ref": "8d757e4e629296aee8378dea1c6f8c5148da3363",
+        "dir": ".",
+        "args": "--keep-going"
+      }
+    },
+    {
       "name": "pglite-wasm",
       "version": "0.2.17",
       "abi": "web-wasm",
@@ -1177,6 +1235,35 @@
         "kind": "rust",
         "crate": "resvg",
         "extra_flags": ""
+      }
+    },
+    {
+      "name": "retroly",
+      "version": "2026.12.23",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "license": "AGPL-3.0",
+      "links": [
+        "retroly"
+      ],
+      "summary": "Music player for your own songs",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/yizjak/retroly",
+        "ref": "a590594612b0ac13e27b5b06b6dde0dd76d99503",
+        "dir": ".",
+        "args": "--keep-going"
       }
     },
     {
@@ -1558,6 +1645,35 @@
         "kind": "npm-wasm",
         "npm": "@myriaddreamin/typst-ts-web-compiler",
         "pattern": "*.wasm"
+      }
+    },
+    {
+      "name": "velotype",
+      "version": "2026.10.16",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "capabilities": [
+        "fs",
+        "simd128",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "license": "NOASSERTION",
+      "links": [
+        "velotype"
+      ],
+      "summary": "Markdown editor that shows the formatted text while you write",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "https://github.com/manyougz/velotype",
+        "ref": "07a24a9b5b953539dede8e61a1f7d9d0adbba590",
+        "dir": ".",
+        "args": "--keep-going"
       }
     },
     {
