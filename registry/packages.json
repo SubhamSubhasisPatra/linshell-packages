@@ -1758,6 +1758,146 @@
         "crate": "zoxide",
         "extra_flags": ""
       }
+    },
+    {
+      "name": "byson-test-background",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "byson-test-background"
+      ],
+      "summary": "Test program of the Byson GUI layer",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "layer",
+        "ref": "-",
+        "dir": "examples/background",
+        "args": ""
+      }
+    },
+    {
+      "name": "byson-test-dialogs",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "byson-test-dialogs"
+      ],
+      "summary": "Test program of the Byson GUI layer",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "layer",
+        "ref": "-",
+        "dir": "examples/dialogs",
+        "args": ""
+      }
+    },
+    {
+      "name": "byson-test-input",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "byson-test-input"
+      ],
+      "summary": "Test program of the Byson GUI layer",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "layer",
+        "ref": "-",
+        "dir": "examples/input",
+        "args": ""
+      }
+    },
+    {
+      "name": "byson-test-notes",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "byson-test-notes"
+      ],
+      "summary": "Test program of the Byson GUI layer",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "layer",
+        "ref": "-",
+        "dir": "examples/notes",
+        "args": ""
+      }
+    },
+    {
+      "name": "byson-test-pixels",
+      "version": "1",
+      "abi": "wasip1-byson",
+      "cli_runnable": true,
+      "category": "gui",
+      "toolchain": "rust-byson-gui",
+      "license": "NOASSERTION",
+      "capabilities": [
+        "fs",
+        "stdio",
+        "threads",
+        "webgpu"
+      ],
+      "build_deps": [],
+      "runtime_deps": [],
+      "links": [
+        "byson-test-pixels"
+      ],
+      "summary": "Test program of the Byson GUI layer",
+      "source": {
+        "kind": "byson-gui",
+        "repo": "layer",
+        "ref": "-",
+        "dir": "examples/pixels",
+        "args": ""
+      }
     }
   ]
 }
