@@ -37,8 +37,10 @@ start=$SECONDS
 rc=0
 # shellcheck disable=SC2086  # SRC_ARGS is a list of words
 python3 "$LAYER/byson-gui.py" build "$W/src/${SRC_DIR:-.}" -- --release --config "$flags" ${SRC_ARGS:-} >"$W/built" 2>"$W/log" || rc=$?
-# Where an error is: the file's name only, and nothing for the layer's own files.
-grep -vE '^\s*([0-9]+|\.\.\.)?\s*[|=]|^warning|^\s*(:::|-->).*(byson|arboard)|^\s*(Compiling|Downloaded|Downloading|Adding) ' "$W/log" | sed "s#$W/##g" | cut -c1-400 | tail -n 700 || true
+# Errors with the names and lines of files, nothing of their text: no excerpts, no suggested edits, no warnings, nothing
+# from a file of the layer.
+awk '/^(warning|error|note|help)(\[|:)/ {skip = /^warning/} /^$/ {skip = 0} !skip' "$W/log" |
+  grep -vE '^\s*([0-9]+|\.\.\.)?\s*[|=]|^\s*[0-9]+\s*[-+~](\s|$)|^\s*(:::|-->).*(byson|arboard)|^\s*(Compiling|Downloaded|Downloading|Adding) ' | sed "s#$W/##g" | cut -c1-400 | tail -n 500 || true
 echo "crates compiled: $(grep -c '^ *Compiling' "$W/log" || true), seconds: $((SECONDS - start)), exit code: $rc"
 [ "$rc" = 0 ] || exit "$rc"
 cat "$W/built"
