@@ -28,12 +28,12 @@ git -C "$W/src" submodule update -q --init --recursive --depth 1
 unset RUSTFLAGS
 export BYSON_TOOLCHAIN="+$RUST" BYSON_GUI_TARGET="$TARGET" BYSON_GUI_CACHE="$W/cache" CARGO_TARGET_DIR="$W/target"
 export BYSON_SYSROOT="$W/sys/usr/share/wasi-sysroot"
-flags="target.$TARGET.rustflags=[\"-Ctarget-feature=+simd128\",\"-Cstrip=symbols\",\"--cap-lints=allow\"]"
+flags="target.$TARGET.rustflags=[\"-Ctarget-feature=+simd128\",\"-Cstrip=symbols\"]"
 start=$SECONDS
 rc=0
 # shellcheck disable=SC2086  # SRC_ARGS is a list of words
-python3 "$LAYER/byson-gui.py" build "$W/src/${SRC_DIR:-.}" -- --release --locked --config "$flags" ${SRC_ARGS:-} >"$W/built" 2>"$W/log" || rc=$?
-grep -vE '^\s*([0-9]+|\.\.\.)?\s*[|=]|^\s*(Compiling|Downloaded|Downloading) ' "$W/log" | cut -c1-400 | tail -n 150 || true
+python3 "$LAYER/byson-gui.py" build "$W/src/${SRC_DIR:-.}" -- --release --config "$flags" ${SRC_ARGS:-} >"$W/built" 2>"$W/log" || rc=$?
+grep -vE '^\s*([0-9]+|\.\.\.)?\s*[|=]|^(warning|\s*-->)|^\s*(Compiling|Downloaded|Downloading) ' "$W/log" | cut -c1-400 | tail -n 150 || true
 echo "crates compiled: $(grep -c '^ *Compiling' "$W/log" || true), seconds: $((SECONDS - start)), exit code: $rc"
 [ "$rc" = 0 ] || exit "$rc"
 cat "$W/built"
